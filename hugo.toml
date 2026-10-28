@@ -1,0 +1,125 @@
+baseURL = "https://hyfae.net/"
+languageCode = "en"
+title = "Hyfae"
+copyright = "Hyfae contributors"
+
+theme = "github.com/nunocoracao/blowfish/v2"
+
+enableEmoji = true
+enableRobotsTXT = true
+
+[module]
+  [module.hugoVersion]
+    extended = false
+    min = "0.120.0"
+  [[module.imports]]
+    path = "github.com/nunocoracao/blowfish/v2"
+
+[params]
+  colorScheme = "hyfae"
+  defaultAppearance = "dark"
+  autoSwitchAppearance = false
+  enableSearch = true
+  mainSections = ["blog"]
+  description = "A peer-to-peer social network with no Hyfae-operated servers. Content spreads over relays and your own node, and moderation is per viewer, never global."
+
+  [params.homepage]
+    layout = "custom"
+    showRecent = false
+
+  [params.article]
+    showDate = true
+    showDateUpdated = false
+    showAuthor = false
+    showBreadcrumbs = true
+    showTableOfContents = true
+    showTaxonomies = true
+    showWordCount = false
+    showEdit = false
+    showComments = false
+
+  [params.list]
+    showBreadcrumbs = true
+    showTableOfContents = false
+    groupByYear = true
+
+  [params.taxonomy]
+    showTermCount = true
+
+  [params.header]
+    layout = "basic"
+
+  [params.footer]
+    showCopyright = true
+    showThemeAttribution = false
+    showAppearanceSwitcher = false
+    showScrollToTop = true
+
+  # The WebAssembly client. Everything on the site that says "open the app"
+  # points here, so moving the build means editing one line.
+  [params.app]
+    url = "https://hyfae.network/app/"
+
+  # Native builds. Leave a value empty and the download table renders that
+  # platform as "not published" with a build-from-source link instead of
+  # shipping a dead button. Fill these in the moment artifacts exist.
+  [params.download]
+    android = ""
+    linux = ""
+    source = "https://github.com/rceska/hyfae/blob/master/docs/building.md"
+
+  [params.contact]
+    matrix = "#hyfae:matrix.org"
+    email = "contact@hyfae.net"
+    github = "https://github.com/rceska/hyfae"
+    # Add more contact methods as needed:
+    # discord = "https://discord.gg/..."
+    # telegram = "https://t.me/..."
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.highlight]
+    noClasses = false
+
+[[menus.main]]
+  name = "Open app"
+  url = "https://hyfae.network/app/"
+  weight = 5
+  [menus.main.params]
+    external = true
+
+[[menus.main]]
+  name = "Download"
+  pageRef = "#download"
+  weight = 8
+
+[[menus.main]]
+  name = "Blog"
+  pageRef = "blog"
+  weight = 20
+
+[[menus.main]]
+  name = "Roadmap"
+  pageRef = "roadmap"
+  weight = 30
+
+[[menus.main]]
+  name = "Changelog"
+  pageRef = "changelog"
+  weight = 40
+
+[[menus.main]]
+  name = "GitHub"
+  url = "https://github.com/rceska/hyfae"
+  weight = 50
+  [menus.main.params]
+    external = true

@@ -1,0 +1,2 @@
+{{ $myceliumJS := resources.Get "js/mycelium.js" | minify }}
+<script src="{{ $myceliumJS.RelPermalink }}" defer></script>

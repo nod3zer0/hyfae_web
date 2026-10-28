@@ -1,0 +1,1252 @@
+/* ── Hyfae landing ──
+   Mobile-first: base styles are the phone layout, wider screens layer on with
+   min-width. Colour, size, radius, duration are all tokens; nothing is inlined
+   in the partials. Two exemptions are marked inline: shadow payloads (the px
+   belongs to the token, not the call site) and @media breakpoints, which cannot
+   read a custom property. Render gates measure this file through the built page. */
+
+:root {
+  /* Surfaces. Off-black, never pure #000/#fff. */
+  --hyfae-bg: #0b0b12;
+  --hyfae-bg-deep: #07070c;
+  --hyfae-surface: #12121b;
+  --hyfae-surface-raised: #191924;
+  --hyfae-surface-hover: #23232f;
+
+  /* Text. Contrast ratios below are measured with scripts/contrast.py. */
+  --hyfae-text: #e8e4dc;        /* 15.5:1 on --hyfae-bg */
+  --hyfae-muted: #a09a94;       /* 6.5:1 on --hyfae-bg, AA for body text */
+  --hyfae-muted-strong: #c3bdb6;
+
+  /* One primary, one accent. Amber carries meaning (the persistence layer,
+     provisional states), it is not decoration. */
+  --hyfae-primary: #00d4aa;     /* 10.3:1 on --hyfae-bg */
+  --hyfae-primary-hover: #17e6bd;
+  --hyfae-primary-deep: #0a8f74;
+  --hyfae-link-hover: #2ee9c0;
+  --hyfae-on-primary: #05130f;  /* 9.6:1 on --hyfae-primary */
+  --hyfae-on-primary-press: #eafff9;
+  --hyfae-accent: #e8a030;      /* 8.9:1 on --hyfae-bg */
+
+  /* Channel triplet for the canvas, which cannot read a colour token directly. */
+  --hyfae-primary-rgb: 0, 212, 170;
+
+  --hyfae-line: rgba(232, 228, 220, 0.11);
+  --hyfae-line-strong: rgba(232, 228, 220, 0.26);
+  --hyfae-primary-a08: rgba(0, 212, 170, 0.08);
+  --hyfae-primary-a16: rgba(0, 212, 170, 0.16);
+  --hyfae-primary-a32: rgba(0, 212, 170, 0.32);
+  --hyfae-accent-a12: rgba(232, 160, 48, 0.12);
+  --hyfae-accent-a24: rgba(232, 160, 48, 0.24);
+  --hyfae-scrim: rgba(11, 11, 18, 0.72);
+
+  /* Type. Display is a serif with organic softness; body stays Inter. */
+  --hyfae-font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hyfae-font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --hyfae-font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
+  --hyfae-t-h1: clamp(2.75rem, 9vw, 5.25rem);
+  --hyfae-t-h2: clamp(1.9rem, 4.5vw, 3rem);
+  --hyfae-t-h3: clamp(1.15rem, 2.2vw, 1.45rem);
+  --hyfae-t-lead: clamp(1.0625rem, 2vw, 1.3rem);
+  --hyfae-t-tile: clamp(1.4rem, 3vw, 2rem);
+  --hyfae-t-body: 1.0625rem;
+  --hyfae-t-small: 0.9375rem;
+  --hyfae-t-micro: 0.8125rem;
+  --hyfae-leading: 1.65;
+  --hyfae-leading-tight: 1.1;
+  --hyfae-measure: 62ch;
+  --hyfae-measure-tight: 44ch;
+
+  /* Spacing. Outer rhythm exceeds inner. */
+  --hyfae-s0: 0.125rem;
+  --hyfae-s1: 0.25rem;
+  --hyfae-s2: 0.5rem;
+  --hyfae-s3: 0.75rem;
+  --hyfae-s4: 1rem;
+  --hyfae-s5: 1.5rem;
+  --hyfae-s6: 2rem;
+  --hyfae-s7: 3rem;
+  --hyfae-s8: 4.5rem;
+  --hyfae-s9: 7rem;
+
+  /* Radius varies with the size of the thing it rounds. */
+  --hyfae-r-sm: 6px;
+  --hyfae-r-md: 12px;
+  --hyfae-r-lg: 22px;
+  --hyfae-r-pill: 999px;
+
+  /* Durations. One expressive surface, everything else is feedback. */
+  --hyfae-d-press: 120ms;
+  --hyfae-d-ui: 180ms;
+  --hyfae-d-reveal: 600ms;
+  --hyfae-d-step-1: 80ms;
+  --hyfae-d-step-2: 140ms;
+  --hyfae-d-step-3: 200ms;
+
+  /* Layout and component dimensions. */
+  --hyfae-shell-w: 1400px;
+  --hyfae-max-w: 1180px;
+  --hyfae-narrow-w: 780px;
+  --hyfae-tap: 44px;
+  --hyfae-nav-target: 32px;
+  --hyfae-step-size: 36px;
+  --hyfae-dot-size: 7px;
+  --hyfae-rule-w: 2px;
+  --hyfae-underline: 3px;
+  --hyfae-ink-shift: 1px;
+  --hyfae-blur: 6px;
+  --hyfae-glow-blur: 40px;
+
+  /* Elevation is layered and rare, not a generic 1px blur on every box. */
+  /* ds-allow-hardcode:start — shadow geometry is the token's payload */
+  --hyfae-e1: 0 1px 0 rgba(232, 228, 220, 0.04) inset,
+    0 1px 2px rgba(0, 0, 0, 0.4);
+  --hyfae-e2: 0 1px 0 rgba(232, 228, 220, 0.05) inset,
+    0 8px 20px -8px rgba(0, 0, 0, 0.6);
+  --hyfae-e3: 0 2px 0 rgba(232, 228, 220, 0.06) inset,
+    0 18px 44px -14px rgba(0, 0, 0, 0.75);
+  --hyfae-glow: 0 0 0 1px var(--hyfae-primary-a32),
+    0 6px 28px -10px rgba(0, 212, 170, 0.45);
+  --hyfae-focus: 0 0 0 2px var(--hyfae-bg), 0 0 0 4px var(--hyfae-primary);
+  /* ds-allow-hardcode:end */
+}
+
+/* ── Landing shell ── */
+
+body:has(.hyfae-hero) {
+  max-width: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  background: var(--hyfae-bg);
+}
+
+body:has(.hyfae-hero) > .relative {
+  max-width: none;
+}
+
+body:has(.hyfae-hero) #main-content {
+  max-width: none;
+}
+
+body:has(.hyfae-hero) .main-menu {
+  max-width: var(--hyfae-shell-w);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--hyfae-s4);
+}
+
+/* Nav links inherit Blowfish's default blue, which measures 2.2:1 on this
+   background. Restore readable ink and give each link a 24px+ target. */
+.main-menu a,
+.hyfae-footer a {
+  color: var(--hyfae-muted);
+}
+
+.main-menu a:hover,
+.main-menu a:focus-visible {
+  color: var(--hyfae-text);
+}
+
+.main-menu nav a,
+.main-menu .nav-item a {
+  min-height: var(--hyfae-nav-target);
+  align-items: center;
+  padding-top: var(--hyfae-s2);
+  padding-bottom: var(--hyfae-s2);
+}
+
+@media (min-width: 768px) { /* ds-allow-hardcode: @media cannot read a custom property */
+  body:has(.hyfae-hero) .main-menu {
+    padding-left: var(--hyfae-s6);
+    padding-right: var(--hyfae-s6);
+  }
+}
+
+@media (min-width: 1024px) { /* ds-allow-hardcode: @media cannot read a custom property */
+  body:has(.hyfae-hero) .main-menu {
+    padding-left: var(--hyfae-s7);
+    padding-right: var(--hyfae-s7);
+  }
+}
+
+/* ── Shared primitives ── */
+
+.hyfae-section {
+  padding: var(--hyfae-s8) var(--hyfae-s4);
+  font-family: var(--hyfae-font-body);
+  background: var(--hyfae-bg);
+}
+
+.hyfae-container {
+  max-width: var(--hyfae-max-w);
+  margin: 0 auto;
+}
+
+.hyfae-narrow {
+  max-width: var(--hyfae-narrow-w);
+}
+
+/* Left-aligned by default; centring everything is the generated-UI tell. */
+.hyfae-section-title {
+  font-family: var(--hyfae-font-display);
+  font-size: var(--hyfae-t-h2);
+  font-weight: 600;
+  font-variation-settings: "SOFT" 20, "WONK" 1;
+  letter-spacing: -0.02em;
+  line-height: var(--hyfae-leading-tight);
+  text-align: left;
+  margin: 0 0 var(--hyfae-s4);
+  color: var(--hyfae-text);
+  max-width: 24ch;
+}
+
+.hyfae-section-sub {
+  font-size: var(--hyfae-t-body);
+  color: var(--hyfae-muted);
+  text-align: left;
+  max-width: var(--hyfae-measure);
+  margin: 0 0 var(--hyfae-s7);
+  line-height: var(--hyfae-leading);
+  font-weight: 300;
+}
+
+.hyfae-eyebrow {
+  display: block;
+  font-size: var(--hyfae-t-micro);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hyfae-primary);
+  margin-bottom: var(--hyfae-s4);
+}
+
+.hyfae-p {
+  font-size: var(--hyfae-t-body);
+  line-height: var(--hyfae-leading);
+  color: var(--hyfae-muted);
+  max-width: var(--hyfae-measure);
+  margin: 0 0 var(--hyfae-s5);
+}
+
+.hyfae-p strong {
+  color: var(--hyfae-text);
+  font-weight: 600;
+}
+
+/* Every bare link inside the landing gets readable ink, not browser default. */
+.hyfae-section a:not([class]) {
+  color: var(--hyfae-primary);
+  text-decoration: underline;
+  text-underline-offset: var(--hyfae-underline);
+  text-decoration-thickness: 1px;
+  border-radius: var(--hyfae-r-sm);
+}
+
+.hyfae-section a:not([class]):visited {
+  color: var(--hyfae-muted-strong);
+}
+
+.hyfae-section a:not([class]):hover {
+  color: var(--hyfae-link-hover);
+}
+
+.hyfae-section a:not([class]):focus-visible {
+  outline: none;
+  box-shadow: var(--hyfae-focus);
+}
+
+/* ── Buttons: all eight states, always ── */
+
+.hyfae-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--hyfae-s2);
+  min-height: var(--hyfae-tap);
+  padding: var(--hyfae-s3) var(--hyfae-s5);
+  border: 1px solid transparent;
+  border-radius: var(--hyfae-r-pill);
+  font-family: var(--hyfae-font-body);
+  font-size: var(--hyfae-t-body);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--hyfae-d-ui) ease,
+    border-color var(--hyfae-d-ui) ease, color var(--hyfae-d-ui) ease,
+    box-shadow var(--hyfae-d-ui) ease, transform var(--hyfae-d-press) ease;
+}
+
+.hyfae-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--hyfae-focus);
+}
+
+.hyfae-btn:active {
+  transform: translateY(var(--hyfae-ink-shift));
+}
+
+.hyfae-btn[disabled],
+.hyfae-btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.45;
+  transform: none;
+  box-shadow: none;
+}
+
+.hyfae-btn svg {
+  flex-shrink: 0;
+}
+
+.hyfae-btn-primary {
+  background: var(--hyfae-primary);
+  color: var(--hyfae-on-primary);
+  box-shadow: var(--hyfae-glow);
+}
+
+.hyfae-btn-primary:hover {
+  background: var(--hyfae-primary-hover);
+  color: var(--hyfae-on-primary);
+}
+
+.hyfae-btn-primary:active {
+  background: var(--hyfae-primary-deep);
+  color: var(--hyfae-on-primary-press);
+}
+
+.hyfae-btn-secondary {
+  background: var(--hyfae-surface-raised);
+  border-color: var(--hyfae-line-strong);
+  color: var(--hyfae-text);
+}
+
+.hyfae-btn-secondary:hover {
+  background: var(--hyfae-surface-hover);
+  border-color: var(--hyfae-muted);
+  color: var(--hyfae-text);
+}
+
+.hyfae-btn-secondary:active {
+  background: var(--hyfae-surface);
+  color: var(--hyfae-text);
+}
+
+.hyfae-btn-quiet {
+  background: transparent;
+  border-color: var(--hyfae-line);
+  color: var(--hyfae-muted-strong);
+}
+
+.hyfae-btn-quiet:hover {
+  border-color: var(--hyfae-line-strong);
+  background: var(--hyfae-surface);
+  color: var(--hyfae-text);
+}
+
+.hyfae-btn-quiet:active {
+  background: var(--hyfae-bg-deep);
+  color: var(--hyfae-text);
+}
+
+.hyfae-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hyfae-s3);
+  align-items: center;
+}
+
+/* ── Hero ── */
+
+.hyfae-hero {
+  position: relative;
+  width: 100%;
+  min-height: min(100svh, 56rem);
+  /* The hero sits outside .hyfae-section, so without this its copy falls back
+     to the browser stack while every paragraph below it renders in Inter. */
+  font-family: var(--hyfae-font-body);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--hyfae-bg);
+  border-bottom: 1px solid var(--hyfae-line);
+}
+
+#mycelium-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+/* Reads left-to-right on a phone; becomes an offset two-column above the
+   breakpoint so the copy sits on clear substrate and the mycelium keeps the
+   right third. */
+.hyfae-hero-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--hyfae-max-w);
+  margin: 0 auto;
+  padding: var(--hyfae-s8) var(--hyfae-s4) var(--hyfae-s7);
+}
+
+.hyfae-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hyfae-s2);
+  font-size: var(--hyfae-t-small);
+  color: var(--hyfae-muted);
+  background: var(--hyfae-scrim);
+  border: 1px solid var(--hyfae-line);
+  border-radius: var(--hyfae-r-pill);
+  padding: var(--hyfae-s1) var(--hyfae-s3);
+  margin-bottom: var(--hyfae-s5);
+  backdrop-filter: blur(var(--hyfae-blur));
+}
+
+.hyfae-hero-kicker .hyfae-dot {
+  width: var(--hyfae-dot-size);
+  height: var(--hyfae-dot-size);
+  border-radius: 50%;
+  background: var(--hyfae-primary);
+  flex-shrink: 0;
+}
+
+.hyfae-hero-title {
+  font-family: var(--hyfae-font-display);
+  font-size: var(--hyfae-t-h1);
+  font-weight: 600;
+  font-variation-settings: "SOFT" 30, "WONK" 1;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+  text-align: left;
+  color: var(--hyfae-text);
+  margin: 0 0 var(--hyfae-s5);
+  max-width: 18ch;
+  text-wrap: balance;
+}
+
+.hyfae-glow {
+  color: var(--hyfae-primary);
+  text-shadow: 0 0 var(--hyfae-glow-blur) rgba(0, 212, 170, 0.35);
+}
+
+.hyfae-hero-sub {
+  font-size: var(--hyfae-t-lead);
+  line-height: 1.6;
+  color: var(--hyfae-muted);
+  margin: 0 0 var(--hyfae-s6);
+  max-width: var(--hyfae-measure-tight);
+  font-weight: 300;
+  text-align: left;
+}
+
+.hyfae-hero-sub strong {
+  color: var(--hyfae-text);
+  font-weight: 500;
+}
+
+.hyfae-hero-note {
+  margin-top: var(--hyfae-s5);
+  font-size: var(--hyfae-t-small);
+  color: var(--hyfae-muted);
+  max-width: 46ch;
+  line-height: 1.55;
+}
+
+.hyfae-hero-note a {
+  color: var(--hyfae-muted-strong);
+}
+
+/* ── Problem: editorial rail, not a card grid ── */
+
+.hyfae-lede {
+  display: grid;
+  gap: var(--hyfae-s6);
+}
+
+/* Surface separation, not a tinted bar on one edge. */
+.hyfae-quote {
+  margin: 0;
+  padding: var(--hyfae-s5);
+  border: 1px solid var(--hyfae-line-strong);
+  border-radius: var(--hyfae-r-md);
+  background: var(--hyfae-surface);
+  box-shadow: var(--hyfae-e1);
+  font-family: var(--hyfae-font-display);
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--hyfae-text);
+  max-width: 46ch;
+}
+
+.hyfae-quote figcaption {
+  margin-top: var(--hyfae-s3);
+  font-family: var(--hyfae-font-body);
+  font-style: normal;
+  font-size: var(--hyfae-t-micro);
+  color: var(--hyfae-muted);
+}
+
+.hyfae-arglist {
+  list-style: none;
+  margin: var(--hyfae-s7) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--hyfae-line);
+}
+
+.hyfae-arglist li {
+  display: grid;
+  gap: var(--hyfae-s2);
+  padding: var(--hyfae-s5) 0;
+  border-bottom: 1px solid var(--hyfae-line);
+}
+
+.hyfae-arglist h3 {
+  font-size: var(--hyfae-t-h3);
+  font-weight: 600;
+  color: var(--hyfae-text);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.hyfae-arglist p {
+  font-size: var(--hyfae-t-body);
+  line-height: var(--hyfae-leading);
+  color: var(--hyfae-muted);
+  margin: 0;
+  max-width: var(--hyfae-measure);
+}
+
+/* ── Capabilities: one leads, the rest follow ── */
+
+.hyfae-bento {
+  display: grid;
+  gap: var(--hyfae-s4);
+  grid-template-columns: 1fr;
+}
+
+.hyfae-tile {
+  background: var(--hyfae-surface);
+  border: 1px solid var(--hyfae-line);
+  border-radius: var(--hyfae-r-md);
+  padding: var(--hyfae-s5);
+  box-shadow: var(--hyfae-e1);
+}
+
+/* Resting, then lifted: elevation is a state, not a default coat of paint. */
+.hyfae-tile {
+  transition: box-shadow var(--hyfae-d-ui) ease,
+    border-color var(--hyfae-d-ui) ease;
+}
+
+.hyfae-tile:hover {
+  border-color: var(--hyfae-line-strong);
+  box-shadow: var(--hyfae-e3);
+}
+
+.hyfae-tile h3 {
+  font-size: var(--hyfae-t-h3);
+  font-weight: 600;
+  color: var(--hyfae-text);
+  margin: var(--hyfae-s3) 0 var(--hyfae-s2);
+  letter-spacing: -0.01em;
+}
+
+.hyfae-tile p {
+  font-size: var(--hyfae-t-small);
+  line-height: var(--hyfae-leading);
+  color: var(--hyfae-muted);
+  margin: 0;
+  max-width: 52ch;
+}
+
+.hyfae-tile-icon {
+  color: var(--hyfae-primary);
+  display: block;
+}
+
+/* The leading tile: larger radius, larger type, its own row, layered shadow. */
+.hyfae-tile-lead {
+  background: linear-gradient(
+    165deg,
+    var(--hyfae-primary-a08) 0%,
+    var(--hyfae-surface) 62%
+  );
+  border-color: var(--hyfae-primary-a32);
+  border-radius: var(--hyfae-r-lg);
+  padding: var(--hyfae-s6) var(--hyfae-s5);
+  box-shadow: var(--hyfae-e2);
+}
+
+.hyfae-tile-lead h3 {
+  font-family: var(--hyfae-font-display);
+  font-size: var(--hyfae-t-tile);
+  font-variation-settings: "SOFT" 20, "WONK" 1;
+  line-height: 1.15;
+  margin-top: var(--hyfae-s4);
+}
+
+.hyfae-tile-lead p {
+  font-size: var(--hyfae-t-body);
+  max-width: 58ch;
+}
+
+.hyfae-tile-tag {
+  display: inline-block;
+  font-size: var(--hyfae-t-micro);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--hyfae-primary);
+  background: var(--hyfae-primary-a08);
+  border: 1px solid var(--hyfae-primary-a16);
+  border-radius: var(--hyfae-r-sm);
+  padding: var(--hyfae-s0) var(--hyfae-s2);
+}
+
+/* ── How it works ── */
+
+.hyfae-steps {
+  display: grid;
+  gap: var(--hyfae-s5);
+  margin: 0 0 var(--hyfae-s7);
+}
+
+.hyfae-step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--hyfae-s4);
+  align-items: start;
+}
+
+.hyfae-step-number {
+  width: var(--hyfae-step-size);
+  height: var(--hyfae-step-size);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--hyfae-t-small);
+  font-weight: 700;
+  color: var(--hyfae-on-primary);
+  background: var(--hyfae-primary);
+}
+
+.hyfae-step h3 {
+  font-size: var(--hyfae-t-h3);
+  font-weight: 600;
+  color: var(--hyfae-text);
+  margin: var(--hyfae-s1) 0 var(--hyfae-s2);
+  letter-spacing: -0.01em;
+}
+
+.hyfae-step p {
+  font-size: var(--hyfae-t-small);
+  color: var(--hyfae-muted);
+  line-height: var(--hyfae-leading);
+  margin: 0;
+  max-width: 58ch;
+}
+
+/* ── Architecture diagram ── */
+
+.hyfae-arch {
+  background: var(--hyfae-bg-deep);
+  border: 1px solid var(--hyfae-line);
+  border-radius: var(--hyfae-r-lg);
+  padding: var(--hyfae-s5);
+  box-shadow: var(--hyfae-e1);
+}
+
+.hyfae-arch-layer {
+  border: 1px solid var(--hyfae-line-strong);
+  border-radius: var(--hyfae-r-md);
+  padding: var(--hyfae-s4);
+  background: var(--hyfae-surface);
+}
+
+.hyfae-arch-label {
+  display: block;
+  font-size: var(--hyfae-t-micro);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hyfae-primary);
+  margin-bottom: var(--hyfae-s3);
+}
+
+.hyfae-arch-read .hyfae-arch-label {
+  color: var(--hyfae-accent);
+}
+
+.hyfae-arch-nodes {
+  display: flex;
+  align-items: center;
+  gap: var(--hyfae-s2);
+  flex-wrap: wrap;
+  margin-bottom: var(--hyfae-s2);
+}
+
+.hyfae-arch-node,
+.hyfae-arch-relay {
+  border-radius: var(--hyfae-r-sm);
+  padding: var(--hyfae-s1) var(--hyfae-s3);
+  font-size: var(--hyfae-t-small);
+  font-weight: 500;
+}
+
+.hyfae-arch-node {
+  background: var(--hyfae-primary-a08);
+  border: 1px solid var(--hyfae-primary-a16);
+  color: var(--hyfae-primary);
+}
+
+.hyfae-arch-relay {
+  background: var(--hyfae-accent-a12);
+  border: 1px solid var(--hyfae-accent-a24);
+  color: var(--hyfae-accent);
+}
+
+.hyfae-arch-desc {
+  font-size: var(--hyfae-t-small);
+  color: var(--hyfae-muted);
+  line-height: 1.5;
+}
+
+.hyfae-arch-flow {
+  color: var(--hyfae-muted);
+  padding: var(--hyfae-s2) 0;
+  font-size: var(--hyfae-t-small);
+}
+
+/* ── Download matrix ── */
+
+.hyfae-dl {
+  background: var(--hyfae-bg-deep);
+  border-top: 1px solid var(--hyfae-line);
+  border-bottom: 1px solid var(--hyfae-line);
+}
+
+.hyfae-dl-feature {
+  display: grid;
+  gap: var(--hyfae-s4);
+  background: linear-gradient(
+    150deg,
+    var(--hyfae-primary-a08) 0%,
+    var(--hyfae-surface) 70%
+  );
+  border: 1px solid var(--hyfae-primary-a32);
+  border-radius: var(--hyfae-r-lg);
+  padding: var(--hyfae-s6) var(--hyfae-s5);
+  box-shadow: var(--hyfae-e2);
+  margin-bottom: var(--hyfae-s6);
+}
+
+.hyfae-dl-feature h3 {
+  font-family: var(--hyfae-font-display);
+  font-size: var(--hyfae-t-tile);
+  font-weight: 600;
+  font-variation-settings: "SOFT" 20, "WONK" 1;
+  color: var(--hyfae-text);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.hyfae-dl-feature p {
+  font-size: var(--hyfae-t-body);
+  color: var(--hyfae-muted);
+  line-height: var(--hyfae-leading);
+  margin: 0;
+  max-width: var(--hyfae-measure);
+}
+
+/* The wide rendering. Four columns of facts need about 470px, so the table is
+   off in the base styles and back on at 700px; below that the same rows render
+   as .hyfae-dl-cards rather than hiding two columns behind an unhinted scroll. */
+.hyfae-dl-table {
+  display: none;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--hyfae-t-small);
+}
+
+.hyfae-dl-table caption {
+  text-align: left;
+  font-size: var(--hyfae-t-micro);
+  color: var(--hyfae-muted);
+  padding-bottom: var(--hyfae-s3);
+}
+
+.hyfae-dl-table th,
+.hyfae-dl-table td {
+  text-align: left;
+  padding: var(--hyfae-s4) var(--hyfae-s3);
+  border-bottom: 1px solid var(--hyfae-line);
+  vertical-align: middle;
+}
+
+.hyfae-dl-table thead th {
+  font-size: var(--hyfae-t-micro);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hyfae-muted);
+  border-bottom-color: var(--hyfae-line-strong);
+}
+
+.hyfae-dl-table tbody tr:hover {
+  background: var(--hyfae-surface);
+}
+
+.hyfae-dl-table th[scope="row"] {
+  font-weight: 600;
+  color: var(--hyfae-text);
+  white-space: nowrap;
+}
+
+.hyfae-dl-note {
+  color: var(--hyfae-muted);
+  line-height: 1.5;
+}
+
+.hyfae-dl-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hyfae-s2);
+  min-height: var(--hyfae-tap);
+  color: var(--hyfae-primary);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--hyfae-r-sm);
+  padding: var(--hyfae-s1) 0;
+  /* One token, never a broken pair: the theme forces break-word on every link,
+     and an action label squeezed by the table would crack ("Ope / n ↗"). */
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+/* The action column takes only what it needs; the notes column absorbs the
+   rest, so squeezing the table never wraps a label. */
+.hyfae-dl-table th:last-child,
+.hyfae-dl-table td:last-child {
+  width: 1%;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.hyfae-dl-link:hover {
+  color: var(--hyfae-link-hover);
+  text-decoration: underline;
+  text-underline-offset: var(--hyfae-underline);
+}
+
+.hyfae-dl-link:focus-visible {
+  outline: none;
+  box-shadow: var(--hyfae-focus);
+}
+
+.hyfae-dl-link:active {
+  color: var(--hyfae-primary-deep);
+}
+
+.hyfae-dl-link[aria-disabled="true"] {
+  color: var(--hyfae-muted);
+  cursor: not-allowed;
+}
+
+.hyfae-dl-link[aria-disabled="true"]:hover {
+  color: var(--hyfae-muted);
+  text-decoration: none;
+}
+
+/* Status is carried by a word plus an icon, never by colour alone. */
+.hyfae-state {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hyfae-s2);
+  font-size: var(--hyfae-t-micro);
+  font-weight: 600;
+  border-radius: var(--hyfae-r-pill);
+  padding: var(--hyfae-s0) var(--hyfae-s3);
+  white-space: nowrap;
+}
+
+.hyfae-state-ready {
+  color: var(--hyfae-primary);
+  background: var(--hyfae-primary-a08);
+  border: 1px solid var(--hyfae-primary-a16);
+}
+
+.hyfae-state-soon {
+  color: var(--hyfae-accent);
+  background: var(--hyfae-accent-a12);
+  border: 1px solid var(--hyfae-accent-a24);
+}
+
+/* Long-press / sideload honesty block. Full hairline border, no tinted strip. */
+.hyfae-caveat {
+  margin-top: var(--hyfae-s5);
+  border: 1px solid var(--hyfae-line);
+  border-radius: var(--hyfae-r-md);
+  padding: var(--hyfae-s4);
+  background: var(--hyfae-surface);
+  font-size: var(--hyfae-t-small);
+  color: var(--hyfae-muted);
+  line-height: var(--hyfae-leading);
+}
+
+.hyfae-caveat strong {
+  color: var(--hyfae-text);
+  font-weight: 600;
+}
+
+.hyfae-caveat ul {
+  margin: var(--hyfae-s3) 0 0;
+  padding-left: 1.25rem;
+}
+
+.hyfae-caveat li {
+  margin-bottom: var(--hyfae-s2);
+}
+
+/* The phone rendering of the same rows. A platform name and its status on one
+   line, the note under it, then the one action that exists for it. */
+.hyfae-dl-cards {
+  display: grid;
+  gap: var(--hyfae-s3);
+  list-style: none;
+  margin: var(--hyfae-s6) 0 0;
+  padding: 0;
+}
+
+.hyfae-dl-card {
+  display: grid;
+  gap: var(--hyfae-s3);
+  background: var(--hyfae-surface);
+  border: 1px solid var(--hyfae-line);
+  border-radius: var(--hyfae-r-md);
+  padding: var(--hyfae-s4) var(--hyfae-s5);
+}
+
+.hyfae-dl-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--hyfae-s2);
+}
+
+.hyfae-dl-card-name {
+  font-weight: 600;
+  color: var(--hyfae-text);
+}
+
+.hyfae-dl-card-note {
+  font-size: var(--hyfae-t-small);
+  color: var(--hyfae-muted);
+  line-height: 1.5;
+}
+
+/* ── Contact ── */
+
+.hyfae-contact-grid {
+  display: grid;
+  gap: var(--hyfae-s3);
+  grid-template-columns: 1fr;
+}
+
+.hyfae-contact-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--hyfae-s4);
+  align-items: center;
+  min-height: var(--hyfae-tap);
+  background: var(--hyfae-surface);
+  border: 1px solid var(--hyfae-line);
+  border-radius: var(--hyfae-r-md);
+  padding: var(--hyfae-s4) var(--hyfae-s5);
+  text-decoration: none;
+  text-align: left;
+  box-shadow: var(--hyfae-e1);
+  transition: border-color var(--hyfae-d-ui) ease,
+    background-color var(--hyfae-d-ui) ease, box-shadow var(--hyfae-d-ui) ease;
+}
+
+.hyfae-contact-card:hover {
+  border-color: var(--hyfae-primary-a32);
+  background: var(--hyfae-surface-raised);
+  box-shadow: var(--hyfae-e3);
+}
+
+.hyfae-contact-card:focus-visible {
+  outline: none;
+  box-shadow: var(--hyfae-focus);
+}
+
+.hyfae-contact-card:active {
+  background: var(--hyfae-bg-deep);
+}
+
+.hyfae-contact-icon {
+  color: var(--hyfae-primary);
+  display: block;
+}
+
+/* Screen-reader-only column header in the download table. */
+.hyfae-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hyfae-dl-table code,
+.hyfae-dl-card code {
+  font-family: var(--hyfae-font-mono);
+  font-size: var(--hyfae-t-micro);
+  background: var(--hyfae-surface-raised);
+  border: 1px solid var(--hyfae-line);
+  border-radius: var(--hyfae-r-sm);
+  padding: var(--hyfae-s0) var(--hyfae-s1);
+  color: var(--hyfae-muted-strong);
+}
+
+.hyfae-contact-card h3 {
+  font-size: var(--hyfae-t-body);
+  font-weight: 600;
+  color: var(--hyfae-text);
+  margin: 0 0 var(--hyfae-s0);
+}
+
+.hyfae-contact-card p {
+  font-size: var(--hyfae-t-small);
+  color: var(--hyfae-muted);
+  margin: 0;
+  word-break: break-word;
+}
+
+/* ── Closing call ── */
+
+.hyfae-cta-inner {
+  border: 1px solid var(--hyfae-line-strong);
+  border-radius: var(--hyfae-r-lg);
+  padding: var(--hyfae-s7) var(--hyfae-s5);
+  background: var(--hyfae-surface);
+  box-shadow: var(--hyfae-e2);
+  text-align: left;
+}
+
+.hyfae-cta-inner h2 {
+  font-family: var(--hyfae-font-display);
+  font-size: var(--hyfae-t-h2);
+  font-weight: 600;
+  font-variation-settings: "SOFT" 20, "WONK" 1;
+  letter-spacing: -0.02em;
+  color: var(--hyfae-text);
+  margin: 0 0 var(--hyfae-s4);
+  max-width: 20ch;
+  line-height: var(--hyfae-leading-tight);
+}
+
+.hyfae-cta-inner p {
+  color: var(--hyfae-muted);
+  font-size: var(--hyfae-t-body);
+  line-height: var(--hyfae-leading);
+  margin: 0 0 var(--hyfae-s6);
+  max-width: var(--hyfae-measure);
+}
+
+/* ── Scroll reveal ──
+   Progressive enhancement only: content is visible unless the JS layer tagged
+   the document, and it never animates under reduce. Without this the whole page
+   sits at opacity 0 whenever the bundle fails to load. */
+
+/* Transform only, never opacity. An opacity ramp leaves every below-the-fold
+   element at opacity 0 until it scrolls in, which means anything sampling the
+   page (a screen reader's found content, a render gate, a crawler, a print
+   pass) sees an empty document, and one failed script blanks the page. */
+html.hyfae-js .hyfae-reveal {
+  transform: translateY(var(--hyfae-s3));
+  transition: transform var(--hyfae-d-reveal) ease;
+}
+
+html.hyfae-js .hyfae-reveal.hyfae-visible {
+  transform: none;
+}
+
+html.hyfae-js .hyfae-bento .hyfae-reveal:nth-child(2) {
+  transition-delay: var(--hyfae-d-step-1);
+}
+
+html.hyfae-js .hyfae-bento .hyfae-reveal:nth-child(3) {
+  transition-delay: var(--hyfae-d-step-2);
+}
+
+html.hyfae-js .hyfae-bento .hyfae-reveal:nth-child(4) {
+  transition-delay: var(--hyfae-d-step-3);
+}
+
+/* ── Motion policy ──
+   One expressive surface (the hero canvas). Everything else is feedback. */
+
+@media (prefers-reduced-motion: reduce) {
+  /* ds-allow-hardcode:start - the reduce kill-switch value, not a rhythm */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  /* ds-allow-hardcode:end */
+
+  html.hyfae-js .hyfae-reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hyfae-btn:active {
+    transform: none;
+  }
+}
+
+@media (min-width: 700px) { /* ds-allow-hardcode: @media cannot read a custom property */
+  /* Swap the two renderings of the build list: one source of rows, one visible
+     form at a time, so a phone never scrolls a table sideways. */
+  .hyfae-dl-table {
+    display: table;
+  }
+
+  .hyfae-dl-cards {
+    display: none;
+  }
+
+  .hyfae-contact-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hyfae-bento {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .hyfae-tile-lead {
+    grid-column: span 6;
+  }
+
+  .hyfae-bento .hyfae-tile:not(.hyfae-tile-lead) {
+    grid-column: span 3;
+  }
+}
+
+@media (min-width: 900px) { /* ds-allow-hardcode: @media cannot read a custom property */
+  .hyfae-hero-content {
+    padding: var(--hyfae-s8) var(--hyfae-s7);
+    /* Asymmetric: copy holds the left two-thirds, mycelium the right. */
+    display: grid;
+    grid-template-columns: minmax(0, 11fr) minmax(0, 5fr);
+    align-items: center;
+    column-gap: var(--hyfae-s7);
+  }
+
+  .hyfae-hero-main {
+    grid-column: 1;
+  }
+
+  .hyfae-lede {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--hyfae-s7);
+    align-items: start;
+  }
+
+  /* Sticky heading is what makes this section read as designed, not stacked. */
+  .hyfae-lede-head {
+    position: sticky;
+    top: var(--hyfae-s7);
+  }
+
+  .hyfae-arglist li {
+    grid-template-columns: minmax(0, 4.5fr) minmax(0, 7.5fr);
+    column-gap: var(--hyfae-s6);
+    align-items: baseline;
+  }
+
+  /* Deliberately unequal: step one is where the reader actually starts, so it
+     holds the most ground and the only accent edge. */
+  .hyfae-steps {
+    grid-template-columns: 1.25fr 1fr 0.95fr;
+    gap: var(--hyfae-s5);
+    align-items: start;
+  }
+
+  .hyfae-step:first-child {
+    border-color: var(--hyfae-primary-a32);
+    background: linear-gradient(
+      160deg,
+      var(--hyfae-primary-a08) 0%,
+      var(--hyfae-surface) 70%
+    );
+    padding: var(--hyfae-s6) var(--hyfae-s5);
+    box-shadow: var(--hyfae-e2);
+  }
+
+  .hyfae-step:first-child h3 {
+    font-family: var(--hyfae-font-display);
+    font-variation-settings: "SOFT" 20, "WONK" 1;
+    font-size: var(--hyfae-t-tile);
+    line-height: 1.2;
+  }
+
+  /* Full hairline card rather than an accent rule on one edge. */
+  .hyfae-step {
+    grid-template-columns: 1fr;
+    border: 1px solid var(--hyfae-line);
+    border-radius: var(--hyfae-r-md);
+    background: var(--hyfae-surface);
+    padding: var(--hyfae-s5) var(--hyfae-s4);
+    box-shadow: var(--hyfae-e1);
+  }
+
+  .hyfae-step-number {
+    margin-bottom: var(--hyfae-s3);
+  }
+
+  .hyfae-dl-feature {
+    grid-template-columns: minmax(0, 7fr) auto;
+    align-items: center;
+    column-gap: var(--hyfae-s7);
+  }
+
+  .hyfae-dl-feature .hyfae-btn-row {
+    justify-content: flex-end;
+  }
+}
+
+@media (min-width: 1024px) { /* ds-allow-hardcode: @media cannot read a custom property */
+  .hyfae-section {
+    padding: var(--hyfae-s9) var(--hyfae-s7);
+  }
+
+  .hyfae-tile-lead {
+    grid-column: span 4;
+  }
+
+  .hyfae-bento .hyfae-tile-lead + .hyfae-tile {
+    grid-column: span 2;
+  }
+
+  /* Later-in-file beats the 700px rule at equal specificity: with five tiles the
+     lead row takes 4+2 and the three companions form one full 2+2+2 row.
+     (An earlier per-tile span override lost to :not() specificity and left a
+     half-empty row, so it was deleted along with the class it keyed on.) */
+  .hyfae-bento .hyfae-tile:not(.hyfae-tile-lead) {
+    grid-column: span 2;
+  }
+}

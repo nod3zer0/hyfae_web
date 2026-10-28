@@ -1,0 +1,10 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+{{/* Fraunces carries SOFT and WONK axes: the display face is meant to read
+     organic rather than geometric. Inter stays the interface face. */}}
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,0..100,0..1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0b0b12">{{/* ds-allow-hardcode: meta content cannot resolve a CSS custom property; mirrors --hyfae-bg */}}
+{{/* Tag the document before first paint. Scroll reveal only hides content once
+     this is present, so a blocked or failing bundle can never leave the page
+     blank. */}}
+<script>document.documentElement.classList.add("hyfae-js");</script>

@@ -1,0 +1,116 @@
+{{ $appURL := .Site.Params.app.url | default "https://hyfae.network/app/" }}
+{{ $repo := .Site.Params.contact.github }}
+{{ $src := .Site.Params.download.source | default (printf "%s/blob/master/docs/building.md" $repo) }}
+{{ $android := .Site.Params.download.android }}
+{{ $linux := .Site.Params.download.linux }}
+{{/* One row per build target, stated once, with the state derived from config:
+    an empty download URL in hugo.toml renders "Not published" and a link to the
+    build docs, never a button that leads nowhere. The table is the wide
+    rendering, the list after it is the phone rendering, and CSS shows exactly
+    one of the two, so the two can never disagree about what exists.
+
+    The notes carry <code> markup and are constants written in this file, so
+    safeHTML here is not a hole: nothing reaches these strings from content,
+    config or a user. */}}
+{{ $rows := slice
+  (dict "platform" "Browser" "state" "ready" "label" "Available"
+        "note" "WebAssembly. Any current desktop browser."
+        "action" "Open" "href" $appURL "icon" "arrow")
+  (dict "platform" "Android" "state" (cond $android "ready" "soon")
+        "label" (cond $android "Available" "Not published")
+        "note" "Signed release APK, side-loaded. Package id <code>app.hyfae</code>. Not on the Play Store or F-Droid, and there are no plans to be."
+        "action" (cond $android "APK" "Build it")
+        "href" (cond $android $android $src)
+        "icon" (cond $android "down" "none") "save" $android)
+  (dict "platform" "Linux x86-64" "state" (cond $linux "ready" "soon")
+        "label" (cond $linux "Available" "Not published")
+        "note" "GTK desktop bundle. No <code>.deb</code>, <code>.rpm</code> or AppImage yet, so it is a directory you run rather than a package you install."
+        "action" (cond $linux "Bundle" "Build it")
+        "href" (cond $linux $linux $src)
+        "icon" (cond $linux "down" "none") "save" $linux)
+  (dict "platform" "Windows" "state" "planned" "label" "Planned"
+        "note" "The interface layer supports Windows; the engine does not have a Windows build target yet, so there is nothing to download. Use the browser build meanwhile."
+        "action" "Follow it" "href" (printf "%s/issues" $repo) "icon" "none")
+  (dict "platform" "macOS, iOS" "state" "planned" "label" "Planned"
+        "note" "Same situation, and no App Store listing exists or is implied by anything on this page."
+        "action" "Follow it" "href" (printf "%s/issues" $repo) "icon" "none")
+}}
+<section class="hyfae-section hyfae-dl" id="download">
+  <div class="hyfae-container">
+    <span class="hyfae-eyebrow">Get it</span>
+    <h2 class="hyfae-section-title hyfae-reveal">Start in the browser, or take it native</h2>
+
+    <div class="hyfae-dl-feature hyfae-reveal">
+      <div>
+        <h3>Open the app</h3>
+        <p>
+          The full client in a browser tab. Your identity stays on your machine in a
+          sealed envelope, your data lives in the browser's own storage, and nothing is
+          routed through a Hyfae service on the way. No install, no sign-up.
+        </p>
+      </div>
+      <div class="hyfae-btn-row">
+        <a href="{{ $appURL }}" class="hyfae-btn hyfae-btn-primary" data-ds-role="primary-action">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+          Open the app
+        </a>
+      </div>
+    </div>
+
+    <table class="hyfae-dl-table hyfae-reveal">
+      <caption>
+        Every build below is the same client. Pick the one that matches how you want to
+        store your data.
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Platform</th>
+          <th scope="col">Status</th>
+          <th scope="col">Notes</th>
+          <th scope="col"><span class="hyfae-visually-hidden">Download</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {{ range $rows }}
+        <tr>
+          <th scope="row">{{ .platform }}</th>
+          <td>{{ partial "dl-state.html" . }}</td>
+          <td class="hyfae-dl-note">{{ .note | safeHTML }}</td>
+          <td>{{ partial "dl-action.html" . }}</td>
+        </tr>
+        {{ end }}
+      </tbody>
+    </table>
+
+    {{/* Below the table's comfortable width the same rows stack, because 470px of
+        columns inside a 343px viewport otherwise hides the status and the action
+        behind a horizontal scroll nobody is told about. */}}
+    <ul class="hyfae-dl-cards hyfae-reveal">
+      {{ range $rows }}
+      <li class="hyfae-dl-card">
+        <span class="hyfae-dl-card-head">
+          <span class="hyfae-dl-card-name">{{ .platform }}</span>
+          {{ partial "dl-state.html" . }}
+        </span>
+        <span class="hyfae-dl-card-note">{{ .note | safeHTML }}</span>
+        {{ partial "dl-action.html" . }}
+      </li>
+      {{ end }}
+    </ul>
+
+    <div class="hyfae-caveat hyfae-reveal">
+      <strong>What is not here yet.</strong> This is a research project in active
+      development, and it says so instead of leaving you to find out. Worth knowing
+      before you commit an afternoon to it:
+      <ul>
+        <li>There is no account recovery. Your recovery phrase is the only way back in, and there is no one to email about it.</li>
+        <li>No Sybil resistance: creating many identities is cheap, so trust gets contained, not proven.</li>
+        <li>No anonymity transport. Traffic is reachable, not untraceable, and Tor or I2P are unimplemented ideas.</li>
+        <li>Content held only by strangers can stay unreachable: the design deliberately has no global lookup.</li>
+        <li>The Bazaar tab is a scripted demonstration, not a marketplace.</li>
+      </ul>
+    </div>
+  </div>
+</section>

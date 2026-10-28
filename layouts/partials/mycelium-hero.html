@@ -1,0 +1,41 @@
+{{ $appURL := .Site.Params.app.url | default "https://hyfae.network/app/" }}
+<section class="hyfae-hero" id="hero">
+  <canvas id="mycelium-canvas" aria-hidden="true"></canvas>
+  <div class="hyfae-hero-content">
+    <div class="hyfae-hero-main">
+      <p class="hyfae-hero-kicker">
+        <span class="hyfae-dot" aria-hidden="true"></span>
+        No Hyfae-operated servers. There is nothing to shut down.
+      </p>
+      <h1 class="hyfae-hero-title">
+        The network grows <span class="hyfae-glow">beneath</span>
+      </h1>
+      <p class="hyfae-hero-sub">
+        A peer-to-peer social network. Most networks ask an operator to decide what
+        you may see. Hyfae puts that decision in your hands: <strong>trust,
+        moderation, and ranking are computed on your device</strong> from
+        relationships you chose.
+      </p>
+      <div class="hyfae-hero-buttons hyfae-btn-row">
+        <a href="{{ $appURL }}" class="hyfae-btn hyfae-btn-primary" data-ds-role="primary-action">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M13.5 4.5L19 10l-9.5 9.5H4v-5.5z"/>
+            <path d="M15 8.5L19.5 4"/>
+          </svg>
+          Open the app
+        </a>
+        <a href="{{ .Site.Params.contact.github }}" class="hyfae-btn hyfae-btn-secondary" rel="me">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/>
+          </svg>
+          Source code
+        </a>
+      </div>
+      <p class="hyfae-hero-note">
+        The browser build runs the same Go engine as the desktop and Android apps,
+        compiled to WebAssembly. It is a real client, not a demo, and the first load
+        has to pull that engine, so give it a moment.
+      </p>
+    </div>
+  </div>
+</section>

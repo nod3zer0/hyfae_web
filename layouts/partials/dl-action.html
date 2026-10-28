@@ -1,0 +1,10 @@
+{{/* The action for one build row: a real file, the browser client, or the issue
+    to follow. An unpublished build never gets a button that goes nowhere, which
+    is why this exists as one partial rather than five hand-written links. */}}
+{{- if eq .icon "down" -}}
+<a class="hyfae-dl-link" href="{{ .href }}"{{ if .save }} download{{ end }}>{{ .action }}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg></a>
+{{- else if eq .icon "arrow" -}}
+<a class="hyfae-dl-link" href="{{ .href }}">{{ .action }}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+{{- else -}}
+<a class="hyfae-dl-link" href="{{ .href }}">{{ .action }}</a>
+{{- end -}}

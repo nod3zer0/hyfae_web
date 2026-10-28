@@ -1,0 +1,33 @@
+{{ define "main" }}
+<header class="mt-12 mb-8">
+  <h1 class="text-4xl font-bold text-neutral-100">{{ .Title }}</h1>
+  {{ with .Description }}
+  <p class="mt-2 text-neutral-400">{{ . }}</p>
+  {{ end }}
+</header>
+
+<div class="space-y-6 mb-16">
+  {{ range .Pages.ByDate.Reverse }}
+  <article class="rounded-2xl border border-neutral-800 bg-neutral-900/50 p-6 transition hover:border-primary-500/30">
+    <div class="flex flex-wrap items-center gap-3 mb-3">
+      {{ with .Params.version }}
+      <span class="inline-flex items-center rounded-full bg-primary-500/10 px-3 py-1 text-sm font-semibold text-primary-400 ring-1 ring-inset ring-primary-500/20">
+        v{{ . }}
+      </span>
+      {{ end }}
+      <time class="text-sm text-neutral-500" datetime="{{ .Date.Format "2006-01-02" }}">
+        {{ .Date.Format "January 2, 2006" }}
+      </time>
+    </div>
+    <h2 class="text-xl font-semibold text-neutral-100 mb-2">
+      <a href="{{ .RelPermalink }}" class="hover:text-primary-400 transition-colors">
+        {{ .Title }}
+      </a>
+    </h2>
+    {{ with .Params.summary }}
+    <p class="text-neutral-400 text-sm leading-relaxed">{{ . }}</p>
+    {{ end }}
+  </article>
+  {{ end }}
+</div>
+{{ end }}
