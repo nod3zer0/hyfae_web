@@ -11,7 +11,7 @@ je deterministické místní demo; běžný účet se připojuje k nastaveným N
 
 ## Vyzkoušet demo
 
-1. [Otevřete webového klienta](https://nod3zer0.github.io/hyfae_v2/).
+1. [Otevřete webového klienta](https://app.hyfae.network/).
 2. Na obrazovce výběru účtu zvolte **Vyzkoušet demo**.
 3. Procházejte ukázkové štítky, příspěvky, hodnocení, stavy moderace, média a oznámení.
 

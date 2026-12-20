@@ -11,7 +11,7 @@ deterministic local demo; a regular account connects to configured Nostr relays.
 
 ## Try the demo
 
-1. [Open the browser client](https://nod3zer0.github.io/hyfae_v2/).
+1. [Open the browser client](https://app.hyfae.network/).
 2. At the account gate, choose **Try the demo**.
 3. Browse the seeded tags, posts, ratings, moderation states, media, and notifications.
 

@@ -1,5 +1,7 @@
-{{ $appURL := .Site.Params.app.url | default "https://nod3zer0.github.io/hyfae_v2/" }}
+{{ $appURL := .Site.Params.app.url | default "https://app.hyfae.network/" }}
 {{ $src := .Site.Params.download.source | default (printf "%s/blob/main/docs/building.md" .Site.Params.contact.github) }}
+{{ $artifacts := .Site.Params.download.artifacts }}
+{{ $releases := .Site.Params.download.releases }}
 <section class="hyfae-section hyfae-dl" id="download">
   <div class="hyfae-container">
     <span class="hyfae-eyebrow">{{ i18n "download.eyebrow" }}</span>
@@ -17,11 +19,40 @@
     </div>
 
     <dl class="hyfae-build-status hyfae-reveal">
-      <div><dt>{{ i18n "download.browser" }}</dt><dd><span class="hyfae-status hyfae-status-ready">{{ i18n "download.available" }}</span> {{ i18n "download.browser_note" }}</dd></div>
-      <div><dt>{{ i18n "download.linux" }}</dt><dd><span class="hyfae-status">{{ i18n "download.build_source" }}</span> {{ i18n "download.linux_note" }}</dd></div>
-      <div><dt>Android</dt><dd><span class="hyfae-status">{{ i18n "download.build_source" }}</span> {{ i18n "download.android_note" }}</dd></div>
-      <div><dt>Windows, macOS, iOS</dt><dd><span class="hyfae-status">{{ i18n "download.not_verified" }}</span> {{ i18n "download.other_note" }}</dd></div>
+      <div>
+        <dt>{{ i18n "download.browser" }}</dt>
+        <dd><span class="hyfae-status hyfae-status-ready">{{ i18n "download.available" }}</span> {{ i18n "download.browser_note" }}</dd>
+      </div>
+      <div>
+        <dt>Android</dt>
+        <dd>
+          <span class="hyfae-status">{{ i18n "download.test_build" }}</span> {{ i18n "download.android_note" }}
+          <span class="hyfae-download-actions">
+            <a href="{{ $artifacts }}/hyfae-android-arm64-v8a.apk">{{ i18n "download.download_arm64" }}</a>
+            <a href="{{ $artifacts }}/hyfae-android-x86_64.apk">{{ i18n "download.download_x86" }}</a>
+          </span>
+        </dd>
+      </div>
+      <div>
+        <dt>{{ i18n "download.linux" }}</dt>
+        <dd>
+          <span class="hyfae-status">{{ i18n "download.test_build" }}</span> {{ i18n "download.linux_note" }}
+          <span class="hyfae-download-actions"><a href="{{ $artifacts }}/hyfae-linux-x86_64.tar.gz">{{ i18n "download.download_tar" }}</a></span>
+        </dd>
+      </div>
+      <div>
+        <dt>Windows x86-64</dt>
+        <dd>
+          <span class="hyfae-status">{{ i18n "download.test_build" }}</span> {{ i18n "download.windows_note" }}
+          <span class="hyfae-download-actions"><a href="{{ $artifacts }}/hyfae-windows-x86_64.zip">{{ i18n "download.download_zip" }}</a></span>
+        </dd>
+      </div>
+      <div>
+        <dt>macOS, iOS</dt>
+        <dd><span class="hyfae-status">{{ i18n "download.not_published" }}</span> {{ i18n "download.apple_note" }}</dd>
+      </div>
     </dl>
+    <p class="hyfae-release-links hyfae-reveal"><a href="{{ $releases }}">{{ i18n "download.all_releases" }} ↗</a></p>
 
     <div class="hyfae-caveat hyfae-reveal">
       <h3>{{ i18n "download.caveat_title" }}</h3>

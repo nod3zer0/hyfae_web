@@ -56,10 +56,12 @@ enableRobotsTXT = true
     showScrollToTop = true
 
   [params.app]
-    url = "https://nod3zer0.github.io/hyfae_v2/"
+    url = "https://app.hyfae.network/"
 
   [params.download]
     source = "https://github.com/nod3zer0/hyfae_v2/blob/main/docs/building.md"
+    artifacts = "https://github.com/nod3zer0/hyfae_v2/releases/latest/download"
+    releases = "https://github.com/nod3zer0/hyfae_v2/releases"
 
   [params.contact]
     matrix = "#hyfae:matrix.org"
@@ -90,7 +92,7 @@ enableRobotsTXT = true
       description = "Hyfae is an experimental Nostr client with topic-based feeds, per-tag trust, separate quality and agreement ratings, and viewer-local moderation."
     [[languages.en.menus.main]]
       name = "Open app"
-      url = "https://nod3zer0.github.io/hyfae_v2/"
+      url = "https://app.hyfae.network/"
       weight = 5
       [languages.en.menus.main.params]
         external = true
@@ -122,7 +124,7 @@ enableRobotsTXT = true
       description = "Hyfae je experimentální Nostr klient s feedy podle štítků, důvěrou vázanou na témata, odděleným hodnocením kvality a souhlasu a místní moderací pro každého čtenáře."
     [[languages.cs.menus.main]]
       name = "Otevřít aplikaci"
-      url = "https://nod3zer0.github.io/hyfae_v2/"
+      url = "https://app.hyfae.network/"
       weight = 5
       [languages.cs.menus.main.params]
         external = true
