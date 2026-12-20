@@ -1,111 +1,36 @@
 ---
-title: "Roadmap"
-description: "Where Hyfae is headed. Phases, milestones, and what's next."
+title: "Current priorities"
+description: "Consolidation, human testing, interoperability, and research questions that remain open."
 layout: "roadmap"
 ---
 
-<!-- Edit this file to update the roadmap. Each phase is an h2, each milestone is a list item. -->
-<!-- Prefix done items with [x] and pending with [ ]. -->
+This roadmap follows the current prototype and thesis evaluation. It replaces the
+retired pre-v3 transport and product plan. Items are directions, not delivery promises.
 
-## Phase 1: Foundation
-<!-- status: complete -->
-
-Core protocol and proof of concept.
-
-- [x] Dual identity system (Ed25519 + secp256k1)
-- [x] Derived identity from BIP39 seed (single backup)
-- [x] Friend management with bidirectional requests
-- [x] NIP-01 compatible event signing and verification
-- [x] WebSocket relay client with reconnection
-- [x] Multi-relay connection pool
-- [x] BadgerDB storage with multi-indexing
-- [x] Interactive testbed TUI
-- [x] Mock Nostr relay for testing
-- [x] Embedded relay (user-hosted) with access control
-- [ ] Comprehensive test coverage
-- [ ] CI/CD pipeline
-
-## Phase 2: Relay & Negotiation
-<!-- status: complete -->
-
-Automated relay discovery and convergence.
-
-- [x] P2P relay URL exchange between friends
-- [x] Relay proposal/response protocol
-- [x] Convergence algorithm (friend coverage scoring)
-- [x] Embedded Nostr relay with persistence
-- [x] Relay access modes (public/friends-only/private)
-- [ ] Relay health monitoring and scoring
-- [ ] Automatic relay failover
-
-## Phase 3: Web of Trust
+## Correctness and consolidation
 <!-- status: active -->
 
-Multi-dimensional trust and reputation.
+- [ ] Fix DM duplicate IDs, repeated-body notification suppression, and missing delivery state/retry.
+- [ ] Close documented redirect and DNS-rebinding gaps in remote media retrieval.
+- [ ] Improve NIP-10 thread and NIP-17 direct-message interoperability.
+- [ ] Produce stable signed release artifacts and broaden device/browser runtime validation.
 
-- [ ] Per-topic trust scores
-- [ ] Explicit trust UI ("close friend", "just met", etc.)
-- [ ] Behavioral trust signals (reactions, reposts, zaps)
-- [ ] Inherited trust (transitive from friends)
-- [ ] Trust-weighted feed ranking
-- [ ] Shadow-ban thresholds based on trust
-- [ ] Trust opinions publishing
-
-## Phase 4: Data Resilience
+## Human evaluation
 <!-- status: active -->
 
-Caching, replication, and network recovery.
+- [ ] Test whether people can enter Quality and Agreement efficiently and understand the distinction.
+- [ ] Study hidden/blurred content, trust explanations, and notification filtering with real participants.
+- [ ] Measure whether relay-failure recovery is understandable outside a deterministic demo.
 
-- [ ] Local content cache with selective replication
-- [ ] Feed/leech ratio tracking (soft reciprocity)
-- [ ] Relay seeding (re-upload when relays recover)
-- [ ] P2P backup sync with friends
-- [ ] Eviction policies (trust-weighted LRU)
-- [ ] Storage budgets and quotas
-
-## Phase 5: Transport & Connectivity
+## Research validation
 <!-- status: planned -->
 
-Real-world connectivity beyond localhost.
+- [ ] Replicate population experiments with more seeds and realistic network conditions.
+- [ ] Test combined campaign remedies and adaptive adversaries.
+- [ ] Investigate counter-speech demotion and notification floods documented in the evaluation.
 
-- [ ] Yggdrasil transport integration
-- [ ] NAT traversal via Yggdrasil overlay
-- [ ] Tor/I2P optional transport
-- [ ] Mobile-optimized connection strategy
-- [ ] Connection resumption after network changes
-
-## Phase 6: Large Files
+## Integration with the Nostr ecosystem
 <!-- status: planned -->
 
-IPFS and BitTorrent integration.
-
-- [ ] File announcement events
-- [ ] IPFS pinning and retrieval
-- [ ] BitTorrent/magnet link support
-- [ ] Auto-pinning from trusted users
-- [ ] Encrypted file sharing
-
-## Phase 7: User Experience
-<!-- status: planned -->
-
-From protocol to product.
-
-- [ ] Nostromo Flutter frontend integration
-- [ ] gRPC/REST API for frontends
-- [ ] User onboarding flow
-- [ ] Friend discovery UX
-- [ ] Content feed with trust-based ranking
-- [ ] Direct messaging via P2P
-- [ ] Group chat support
-
-## Phase 8: Ecosystem
-<!-- status: future -->
-
-Applications and community growth.
-
-- [ ] Modular plugin system
-- [ ] Community-hosted relay toolkit
-- [ ] Forum/Reddit-style application
-- [ ] Marketplace primitives
-- [ ] Developer documentation and SDK
-- [ ] Third-party client support
+- [ ] Review evolving clients and NIPs for concrete reuse and compatibility opportunities.
+- [ ] After user testing, decide whether to contribute the useful mechanisms to an established client or keep Hyfae focused on them.

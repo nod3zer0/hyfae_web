@@ -1,149 +1,95 @@
 ---
-title: "Architecture Overview"
-date: 2026-02-27
-weight: 10
-summary: "Two layers, one network. P2P privacy underground, Nostr content above."
+title: "Architecture"
+description: "The current Flutter interface, shared Go engine, per-account SQLite storage, relay event plane, and WebRTC media plane."
+weight: 50
+source: "https://github.com/nod3zer0/hyfae_v2/blob/main/docs/architecture.md"
+sourceLabel: "docs/architecture.md"
 ---
 
-Hyfae is a decentralized social network that combines **P2P for private operations** with **Nostr for public content**.
+Hyfae is a client-side application with two main code layers: a Flutter interface and
+a shared Go engine. It does not require a Hyfae-operated application server.
 
-## Two-layer design
+## System shape
 
-| Layer | Protocol | Purpose |
-|-------|----------|---------|
-| **P2P Layer** | gRPC over Yggdrasil/i2p/Tor | DMs, friend requests, relay negotiation, small groups |
-| **Nostr Layer** | NIP-01 WebSocket | Public posts, forums, reactions, zaps |
-
-```
-┌─────────────────────────────────────────────────────────────────┐
-│           P2P Layer (Yggdrasil / i2p / Tor)                     │
-│                                                                 │
-│   Alice ←── DMs, negotiate relays ──→ Bob                       │
-│         (encrypted, private, direct)                            │
-└─────────────────────────────────────────────────────────────────┘
-                              ↓
-┌─────────────────────────────────────────────────────────────────┐
-│               Nostr Relays (WebSocket)                          │
-│                                                                 │
-│   ┌─────────────────┐    ┌─────────────────┐                   │
-│   │ wss://relay1    │    │ Alice's Relay   │                   │
-│   │  Public room    │    │ Friends only    │                   │
-│   └─────────────────┘    └─────────────────┘                   │
-│                                                                 │
-│   (Standard NIP-01 — works with Damus, Amethyst, etc.)         │
-└─────────────────────────────────────────────────────────────────┘
+```text
+Flutter screens and Riverpod providers
+                │ JSON requests / async events
+        native C FFI or browser worker
+                ▼
+Go engine: scheduler + registered modules
+        │                    │
+per-account SQLite       relay / media planes
+                             │
+              Nostr relays · WebRTC peers · HTTP/Blossom
 ```
 
-## Derived dual identity
+Native builds link the Go engine through a C ABI. Browser builds compile it to
+WebAssembly and use a worker/JavaScript bridge. The interface and engine exchange JSON
+messages; there is **no HTTP server between them**.
 
-One BIP39 seed phrase generates both cryptographic identities:
+Runtime evidence is strongest on Linux and Chromium. Build paths or runner directories
+for other platforms are not equivalent to runtime verification.
 
-| Identity | Algorithm | Derivation Path | Purpose |
-|----------|-----------|-----------------|---------|
-| **P2P** | Ed25519 | `m/44'/607'/0'/0'` | gRPC auth, DMs, Yggdrasil |
-| **Nostr** | secp256k1 | `m/44'/1237'/0'/0/0` | Events, relays, zaps |
+## Flutter interface
 
-**Benefits:**
-- Single backup (one seed phrase)
-- Ed25519 is faster (better for P2P)
-- secp256k1 for Nostr ecosystem compatibility
-- Keys are mathematically linked (can prove ownership of both)
+The `frontend/lib/` tree contains presentation and platform integration:
 
-## Multi-dimensional Web of Trust
+- account gate, recovery, multiple account slots, and first-run flow;
+- feed, comments, ratings, moderation, profile, search, calendar, and settings surfaces;
+- engine request/provider conventions and asynchronous event handling;
+- native FFI loading and the browser worker bridge;
+- English and Czech localization.
 
-Trust isn't binary — it varies by topic:
+Providers use the shared `EngineHelper` contract rather than calling the low-level
+engine transport directly.
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│  Your trust in Alice                                            │
-│                                                                 │
-│  Global:      [========|--] 0.8                                │
-│  Technology:  [=========|-] 0.9                                │
-│  Politics:    [====|------] 0.4                                │
-│  Finance:     [======|----] 0.6                                │
-└─────────────────────────────────────────────────────────────────┘
-```
+## Go engine and modules
 
-**Trust sources:**
-- **Explicit** — You set it ("close friend", "just met", etc.)
-- **Behavioral** — Derived from your interactions (reactions, reposts)
-- **Inherited** — Flows from friends' opinions (Web of Trust)
+The composition root opens identity and storage, constructs network planes, and
+registers modules. An operation is a typed `(module, operation, payload)` request with
+a response or asynchronous events.
 
-Trust scores influence:
-- Feed ranking (higher trust = more visible)
-- Shadow-ban thresholds (low trust = collapsed/hidden)
-- Content replication (only cache trusted content)
+The scheduler prioritizes commands and interactive work, supports exact-request
+coalescing, latest-wins supersession, cancellation, and bounded admission.
 
-## Data resilience
+Current module areas include identity, profiles, follows, posts, comments, ratings,
+moderation, topics, relays, search, media, retention, storage, DMs, notifications,
+calendar, sync, circles, and mailbox. The generated
+[API contract](https://github.com/nod3zer0/hyfae_v2/blob/main/frontend/BACKEND_API.md)
+is the canonical operation and field list.
 
-Relays are ephemeral — they can disappear anytime. Hyfae ensures data survives:
+## Local storage
 
-| Mechanism | What it does |
-|-----------|--------------|
-| **Local cache** | Store content from friends and interests locally |
-| **Selective replication** | Only cache content matching trust/interest criteria |
-| **Feed/leech tracking** | Soft incentives for contributing (BitTorrent-inspired) |
-| **Relay seeding** | Re-upload cached content when relays recover |
-| **P2P backup** | Direct sync with trusted friends |
+Each account slot has its own SQLite database with FTS5 search. Native builds use a
+pure-Go SQLite driver; the browser uses its SQLite/OPFS path. Stored records include
+content, trust evidence, moderation, retention, network state, media, messages, and
+notifications.
 
-When relays go down, users collectively rebuild the network from their caches.
+Identity keys have a separate sealed-custody path. **The content database is not
+application-layer encrypted**, and cached private messages do not inherit the key
+passphrase's protection.
 
-## User-hosted relays
+## Event and media planes are separate
 
-Any node can host an embedded Nostr relay:
+**Nostr relays carry all event traffic:** posts, comments, ratings, trust shares,
+moderation, DMs, backfill coordination, and WebRTC signaling.
 
-| Mode | Who can read | Who can write |
-|------|--------------|---------------|
-| **Public** | Anyone | Anyone |
-| **Friends-only** | Friends | Friends |
-| **Private** | Owner only | Owner only |
+**Media bytes use a different ladder:** local verified chunks, relay-signaled WebRTC,
+then HTTP/Blossom fallback. Relays carry discovery and session signaling, not the media
+body itself.
 
-Friends can "volunteer" their PCs to host relays for their group, reducing dependence on public infrastructure.
+Direct WebRTC transfer of arbitrary Nostr events and the native
+Yggdrasil/libp2p/Bitswap transport are retired. Surviving names such as `p2p_` in the
+schema or “swarm” in WebRTC code do not mean those old transports still run.
 
-## Modular architecture
+## Current source invariants
 
-Components can be enabled/disabled based on needs:
+1. No UI-local HTTP server.
+2. Signed events and verified content bytes retain their identity.
+3. Every post has at least one tag.
+4. Module capabilities stay behind the registry and generated API contract.
+5. Agreement is never fabricated; only Quality evidence propagates under damping.
+6. Relays carry events; WebRTC carries media bytes.
 
-| Preset | Use case | Modules |
-|--------|----------|---------|
-| **Full** | Desktop/server | All modules |
-| **Mobile** | Lightweight client | Nostr, Trust, minimal caching |
-| **Relay** | Community server | Nostr + Relay hosting |
-| **Friend Relay** | Personal server | All + relay for friends |
-
-## Storage
-
-Events are stored in BadgerDB with multi-indexing:
-
-| Index | Key Pattern | Purpose |
-|-------|-------------|---------|
-| Event by ID | `ne:<eventID>` | Direct lookup |
-| Author index | `na:<pubkey>:<created_at>:<id>` | Events by author |
-| Kind index | `nk:<kind>:<created_at>:<id>` | Events by type |
-| Tag index | `nt:<tagname>:<tagvalue>:<id>` | Events by tag |
-| Trust index | `trust::<owner>::<target>::<topic>` | Trust scores |
-
-## Transport options
-
-| Transport | Use Case |
-|-----------|----------|
-| **Clearnet WebSocket** | Standard Nostr relay connections |
-| **Yggdrasil** | P2P negotiation, NAT traversal, DMs |
-| **Tor/I2P** | Anonymity-required users |
-
-## Implementation status
-
-| Component | Status | Package |
-|-----------|--------|---------|
-| Dual Identity (Ed25519 + secp256k1) | ✅ Implemented | `pkg/identity` |
-| Nostr Events & Relays | ✅ Implemented | `pkg/nostr` |
-| Relay Negotiation | ✅ Implemented | `pkg/node` |
-| Web of Trust | ✅ Implemented | `pkg/trust` |
-| Discovery Cache | ✅ Implemented | `pkg/node` |
-| Circles (audience control) | ✅ Implemented | `pkg/node` |
-| Local Cache & Eviction | ✅ Implemented | `pkg/cache` |
-| Feed/Leech Tracking | ✅ Implemented | `pkg/cache` |
-| P2P Transport (Yggdrasil) | 🚧 In progress | — |
-| IPFS File Integration | 🚧 Partial | `pkg/files` |
-
-Full test coverage for all implemented components.
+For diagrams, schema notes, and class-level references, start with the canonical
+[diagram guide](https://github.com/nod3zer0/hyfae_v2/blob/main/docs/diagrams.md).

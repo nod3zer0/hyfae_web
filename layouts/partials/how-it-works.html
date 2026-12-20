@@ -1,80 +1,33 @@
 <section class="hyfae-section hyfae-how" id="how-it-works">
   <div class="hyfae-container">
-    <span class="hyfae-eyebrow">How it works</span>
-    <h2 class="hyfae-section-title hyfae-reveal">Three moves, no operator</h2>
-    <p class="hyfae-section-sub hyfae-reveal">
-      One engine does all of this. It is linked into the desktop and Android apps and
-      compiled to WebAssembly for the browser, unchanged.
-    </p>
+    <span class="hyfae-eyebrow">{{ i18n "how.eyebrow" }}</span>
+    <h2 class="hyfae-section-title hyfae-reveal">{{ i18n "how.title" }}</h2>
 
-    <div class="hyfae-steps">
-      <div class="hyfae-step hyfae-reveal">
-        <div class="hyfae-step-number">1</div>
-        <div>
-          <h3>You hold the key</h3>
-          <p>
-            A recovery phrase generates your Nostr identity and restores the same one
-            on any device. At rest the private key sits behind a passphrase, sealed
-            with Argon2id and AES-256-GCM. In the browser only that sealed envelope is
-            stored, and you can hand signing to a NIP-07 extension instead.
-          </p>
-        </div>
-      </div>
+    <ol class="hyfae-steps">
+      {{ range $index, $step := slice "s1" "s2" "s3" }}
+      <li class="hyfae-step hyfae-reveal">
+        <span class="hyfae-step-number">{{ add $index 1 }}</span>
+        <h3>{{ i18n (printf "how.%s_title" $step) }}</h3>
+        <p>{{ i18n (printf "how.%s_body" $step) }}</p>
+      </li>
+      {{ end }}
+    </ol>
 
-      <div class="hyfae-step hyfae-reveal">
-        <div class="hyfae-step-number">2</div>
-        <div>
-          <h3>Your graph picks where content lives</h3>
-          <p>
-            The client keeps a pool of relays chosen by which of your friends each one
-            actually reaches, from announcements they have signed, and reconciles it as
-            that changes. Pinned relays are never dropped. On desktop and Android,
-            friends are also reachable directly, so a relay going quiet degrades the
-            experience instead of ending it.
-          </p>
-        </div>
+    <div class="hyfae-arch hyfae-reveal" aria-label="{{ i18n "how.arch_label" }}">
+      <div class="hyfae-arch-row">
+        <span class="hyfae-arch-label">{{ i18n "how.events_label" }}</span>
+        <strong>{{ i18n "how.relays" }}</strong><span aria-hidden="true">↔</span><strong>{{ i18n "how.engine" }}</strong><span aria-hidden="true">↔</span><strong>{{ i18n "how.interface" }}</strong>
       </div>
-
-      <div class="hyfae-step hyfae-reveal">
-        <div class="hyfae-step-number">3</div>
-        <div>
-          <h3>Every feed is composed at read time</h3>
-          <p>
-            Trust-weighted ranking does most of the work before any post is flagged.
-            Flags arrive as proposals with a trust-weighted tally, and the outcome is
-            computed per reader, per read. Two people looking at the same relay can
-            legitimately see different things, and neither of them is being overruled.
-          </p>
-        </div>
+      <div class="hyfae-arch-row">
+        <span class="hyfae-arch-label">{{ i18n "how.local_label" }}</span>
+        <span>{{ i18n "how.local_value" }}</span>
       </div>
-    </div>
-
-    <div class="hyfae-arch hyfae-reveal">
-      <div class="hyfae-arch-layer">
-        <span class="hyfae-arch-label">Where content travels</span>
-        <div class="hyfae-arch-nodes">
-          <span class="hyfae-arch-node">Relay you chose</span>
-          <span class="hyfae-arch-node">Relay a friend announced</span>
-          <span class="hyfae-arch-node">Friend, directly</span>
-        </div>
-        <span class="hyfae-arch-desc">
-          Ordinary Nostr events over WebSocket, plus a peer layer on the native builds.
-          Relays are servers; they are just servers you selected.
-        </span>
+      <div class="hyfae-arch-row">
+        <span class="hyfae-arch-label">{{ i18n "how.media_label" }}</span>
+        <span>{{ i18n "how.media_value" }}</span>
       </div>
-      <div class="hyfae-arch-flow">&darr;&ensp;events arrive unmodified&ensp;&darr;</div>
-      <div class="hyfae-arch-layer hyfae-arch-read">
-        <span class="hyfae-arch-label">Where verdicts are made</span>
-        <div class="hyfae-arch-nodes">
-          <span class="hyfae-arch-relay">Your device</span>
-          <span class="hyfae-arch-relay">Your trust graph</span>
-          <span class="hyfae-arch-relay">Your thresholds</span>
-        </div>
-        <span class="hyfae-arch-desc">
-          Ranking, filtering and hiding all happen on the reading side. Nothing here
-          writes back to the network.
-        </span>
-      </div>
+      <p>{{ i18n "how.arch_body" }}</p>
+      <a href="{{ "/docs/architecture/" | relLangURL }}">{{ i18n "how.link" }}</a>
     </div>
   </div>
 </section>

@@ -1,5 +1,6 @@
-baseURL = "https://hyfae.net/"
-languageCode = "en"
+baseURL = "https://hyfae.network/"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
 title = "Hyfae"
 copyright = "Hyfae contributors"
 
@@ -21,7 +22,6 @@ enableRobotsTXT = true
   autoSwitchAppearance = false
   enableSearch = true
   mainSections = ["blog"]
-  description = "A peer-to-peer social network with no Hyfae-operated servers. Content spreads over relays and your own node, and moderation is per viewer, never global."
 
   [params.homepage]
     layout = "custom"
@@ -55,26 +55,16 @@ enableRobotsTXT = true
     showAppearanceSwitcher = false
     showScrollToTop = true
 
-  # The WebAssembly client. Everything on the site that says "open the app"
-  # points here, so moving the build means editing one line.
   [params.app]
-    url = "https://hyfae.network/app/"
+    url = "https://nod3zer0.github.io/hyfae_v2/"
 
-  # Native builds. Leave a value empty and the download table renders that
-  # platform as "not published" with a build-from-source link instead of
-  # shipping a dead button. Fill these in the moment artifacts exist.
   [params.download]
-    android = ""
-    linux = ""
-    source = "https://github.com/rceska/hyfae/blob/master/docs/building.md"
+    source = "https://github.com/nod3zer0/hyfae_v2/blob/main/docs/building.md"
 
   [params.contact]
     matrix = "#hyfae:matrix.org"
     email = "contact@hyfae.net"
-    github = "https://github.com/rceska/hyfae"
-    # Add more contact methods as needed:
-    # discord = "https://discord.gg/..."
-    # telegram = "https://t.me/..."
+    github = "https://github.com/nod3zer0/hyfae_v2"
 
 [outputs]
   home = ["HTML", "RSS", "JSON"]
@@ -90,36 +80,67 @@ enableRobotsTXT = true
   [markup.highlight]
     noClasses = false
 
-[[menus.main]]
-  name = "Open app"
-  url = "https://hyfae.network/app/"
-  weight = 5
-  [menus.main.params]
-    external = true
+[languages]
+  [languages.en]
+    locale = "en-US"
+    label = "English"
+    weight = 1
+    [languages.en.params]
+      displayName = "English"
+      description = "Hyfae is an experimental Nostr client with topic-based feeds, per-tag trust, separate quality and agreement ratings, and viewer-local moderation."
+    [[languages.en.menus.main]]
+      name = "Open app"
+      url = "https://nod3zer0.github.io/hyfae_v2/"
+      weight = 5
+      [languages.en.menus.main.params]
+        external = true
+    [[languages.en.menus.main]]
+      name = "Features"
+      url = "/#features"
+      weight = 8
+    [[languages.en.menus.main]]
+      name = "Docs"
+      pageRef = "docs"
+      weight = 10
+    [[languages.en.menus.main]]
+      name = "Download"
+      url = "/#download"
+      weight = 20
+    [[languages.en.menus.main]]
+      name = "GitHub"
+      url = "https://github.com/nod3zer0/hyfae_v2"
+      weight = 50
+      [languages.en.menus.main.params]
+        external = true
 
-[[menus.main]]
-  name = "Download"
-  pageRef = "#download"
-  weight = 8
-
-[[menus.main]]
-  name = "Blog"
-  pageRef = "blog"
-  weight = 20
-
-[[menus.main]]
-  name = "Roadmap"
-  pageRef = "roadmap"
-  weight = 30
-
-[[menus.main]]
-  name = "Changelog"
-  pageRef = "changelog"
-  weight = 40
-
-[[menus.main]]
-  name = "GitHub"
-  url = "https://github.com/rceska/hyfae"
-  weight = 50
-  [menus.main.params]
-    external = true
+  [languages.cs]
+    locale = "cs-CZ"
+    label = "Čeština"
+    weight = 2
+    [languages.cs.params]
+      displayName = "Čeština"
+      description = "Hyfae je experimentální Nostr klient s feedy podle štítků, důvěrou vázanou na témata, odděleným hodnocením kvality a souhlasu a místní moderací pro každého čtenáře."
+    [[languages.cs.menus.main]]
+      name = "Otevřít aplikaci"
+      url = "https://nod3zer0.github.io/hyfae_v2/"
+      weight = 5
+      [languages.cs.menus.main.params]
+        external = true
+    [[languages.cs.menus.main]]
+      name = "Funkce"
+      url = "/cs/#features"
+      weight = 8
+    [[languages.cs.menus.main]]
+      name = "Dokumentace"
+      pageRef = "docs"
+      weight = 10
+    [[languages.cs.menus.main]]
+      name = "Vyzkoušet"
+      url = "/cs/#download"
+      weight = 20
+    [[languages.cs.menus.main]]
+      name = "GitHub"
+      url = "https://github.com/nod3zer0/hyfae_v2"
+      weight = 50
+      [languages.cs.menus.main.params]
+        external = true

@@ -1,145 +1,57 @@
 ---
-title: "Content Discovery"
-description: "How users discover forums, topics, and content across Hyfae relays"
-weight: 50
+title: "Feeds, tags & search"
+description: "How ownerless topic communities, feed surfaces, local search, and calendar events work in the prototype."
+weight: 20
+source: "https://github.com/nod3zer0/hyfae_v2/blob/main/docs/using.md#feeds-and-tags"
+sourceLabel: "docs/using.md — Feeds and tags"
 ---
 
-Content discovery lets you find forums and content you didn't know existed—without a central directory. It works through gossip: users announce what they know, relays aggregate it, and results are ranked by your Web of Trust.
+## Tags are topic communities
 
-## How it works
+Every Hyfae post requires at least one tag. Tags are flat and global: there is no tag
+owner, hierarchy, or centrally assigned canonical spelling. They provide the topic
+scope used by discovery and trust evidence.
 
-```
-┌──────────────┐      ┌──────────────┐      ┌──────────────┐
-│ Alice posts: │      │ Bob posts:   │      │ Carol posts: │
-│ "I know      │      │ "I know      │      │ "I know      │
-│ #rust-lang   │      │ #rust-lang   │      │ #gaming      │
-│ #music"      │      │ #crypto"     │      │ #rust-lang"  │
-└──────┬───────┘      └──────┬───────┘      └──────┬───────┘
-       │                     │                     │
-       └──────────────┬──────┴──────────────┬──────┘
-                      ▼                     ▼
-            ┌─────────────────────────────────────┐
-            │         Nostr Relay                 │
-            │                                     │
-            │  Directory Index:                   │
-            │  #rust-lang: Alice, Bob, Carol      │
-            │  #music: Alice                      │
-            │  #crypto: Bob                       │
-            │  #gaming: Carol                     │
-            └─────────────────────────────────────┘
-                            │
-                            ▼
-            ┌─────────────────────────────────────┐
-            │ Dave queries: "What forums exist?"  │
-            │                                     │
-            │ Results (trust-weighted):           │
-            │ 1. #rust-lang (3 users, 2 friends)  │
-            │ 2. #gaming (1 user, friend)         │
-            │ 3. #music (1 user)                  │
-            └─────────────────────────────────────┘
-```
+Accepted **alias declarations** let a reader group equivalent spellings locally. This
+does not rewrite signed events or force the same grouping on anyone else.
 
-## Directory entries
+## Feed surfaces
 
-Users periodically publish what forums and topics they participate in:
+The client provides Home, Friends, Discover, and Subscription feeds, plus Saved posts.
+Default feed composition uses trust-aware inputs, **traction**, and local read or
+impression state. Read posts may resurface.
 
-```json
-{
-  "kind": 30078,
-  "tags": [
-    ["d", "directory-entry"],
-    ["forum", "rust-lang", "Rust programming discussions"],
-    ["forum", "music-production", "Electronic music tips"],
-    ["topic", "cryptocurrency", "General crypto discussions"]
-  ],
-  "content": "My known forums and content areas"
-}
-```
+A feed order is a viewer-local presentation, not a measure of factual accuracy. The
+research evaluation also records cases where feed guards demoted corrections along
+with the claims they were meant to contain.
 
-This is public information—anyone can see which forums you're part of.
+## Discussion and saved work
 
-## Trust-weighted results
+- Comments use **NIP-22 kind-1111** events for replies to posts and other comments.
+- A thread can be watched through a subscription.
+- Saved posts remain available as a separate reading surface.
+- Quotes let an author add commentary to another post.
 
-When you search for forums, results aren't just sorted by popularity. Your Web of Trust influences ranking:
+Ordinary NIP-10 kind-1 replies from other clients are not reconstructed into the same
+Hyfae thread model. See [interoperability](../interoperability/).
 
-- Forums known by friends rank higher
-- Forums from high-trust users get boosted
-- Active forums (high post volume) score better
+## Search is local-first
 
-The result: you see forums that your network considers valuable, not just the most crowded ones.
+SQLite FTS5 searches **cached** posts, people, and tags on the current device. It is
+not a complete index of every Nostr event. An empty result can mean the event has not
+been retrieved, not that it was never published.
 
-**Example display:**
+Profile and activity counts likewise describe locally held evidence, not a
+network-wide census. The network map supports inspection and filtering of the local
+social, trust, tag, and relay graph.
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│  #rust-lang - Rust Programming                                   │
-│                                                                  │
-│  Known by 15 users:                                             │
-│  • Alice (friend) ⭐                                            │
-│  • Bob (friend-of-friend)                                       │
-│  • 13 others                                                    │
-│                                                                  │
-│  Activity: High                                                 │
-│  Recommended relay: wss://rust-relay.io                         │
-│                                                                  │
-│  [Join] [More info]                                             │
-└─────────────────────────────────────────────────────────────────┘
-```
+## Calendar events and RSVPs
 
-## Forum metadata
+The current model uses **NIP-52** time-based calendar events and RSVP responses. Event
+details reuse the ordinary NIP-22 discussion thread. A personal Agenda includes events
+authored by the viewer or marked accepted/tentative.
 
-Forums can have rich metadata published by participants:
-
-| Field | Purpose |
-|-------|---------|
-| `name` | Human-readable display name |
-| `description` | What the forum is about |
-| `rules` | Community guidelines |
-| `moderators` | Pubkeys of trusted moderators |
-| `icon` | IPFS hash for forum icon |
-| `activity` | High/medium/low posting rate |
-
-## Relay recommendations
-
-Users can recommend specific relays for specific content:
-
-```json
-{
-  "kind": 30078,
-  "tags": [
-    ["d", "relay-recommendations"],
-    ["relay", "wss://rust-relay.io", "rust", "Best for Rust content"],
-    ["relay", "wss://music-relay.com", "music", "Music production"]
-  ]
-}
-```
-
-When you join a forum, your client can suggest relays where that forum is most active.
-
-## Auto-discovery flow
-
-1. You connect to a relay
-2. Client fetches all directory entries
-3. Builds local index, weighted by trust
-4. Presents suggested forums based on your interests
-5. When you join, publishes update to your directory entry
-
-## Privacy notes
-
-**What's public:**
-- Which forums you participate in
-- Your activity level (based on posts)
-- Relay recommendations you make
-
-**What's private:**
-- Which forums you browse without posting
-- Your trust scores for forum members
-- Your exact subscriptions
-
-You can always browse anonymously by not publishing a directory entry.
-
-## See also
-
-- [SPEC-DISCOVERY.md](https://github.com/rceska/hyfae/blob/main/docs/SPEC-DISCOVERY.md) — full technical specification
-- [Web of Trust]({{< ref "docs/trust" >}}) — how trust weighting works
-- [Circles]({{< ref "docs/circles" >}}) — controlling who sees your content
+Place tags are discovery conventions, not verified geography. A geohash is added only
+through an explicit GPS or OpenStreetMap choice, with approximate area precision by
+default. Local proximity alerts work on first-ingest matches while the engine runs;
+they are not remote push notifications or global attendance claims.

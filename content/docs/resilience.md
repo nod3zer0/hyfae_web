@@ -1,146 +1,72 @@
 ---
-title: "Data Resilience"
-date: 2026-02-27
-weight: 17
-summary: "Relays are ephemeral. Users cache content, and the network rebuilds from the edges."
+title: "Relays, backfill & media"
+description: "How Hyfae discovers relays, recovers missing signed events, and fetches verified media through local, peer, and HTTP routes."
+weight: 60
+source: "https://github.com/nod3zer0/hyfae_v2/blob/main/docs/architecture.md#event-network"
+sourceLabel: "docs/architecture.md — Event network and media plane"
 ---
 
-Nostr relays are ephemeral — they can disappear at any moment. Hyfae ensures your data survives through user-side caching and peer-to-peer backup.
+Hyfae is relay-based, not a pure peer-to-peer event network. Relays carry every signed
+event; direct peer connections are used for media bytes.
 
-## The problem
+## Relay convergence
 
-What happens when a relay goes down?
+The network plane maintains relay health and coverage, then converges on useful relay
+sets from social and topic evidence. A manually **pinned relay** remains in the target
+set. This is ongoing selection, not a one-time relay-list choice.
 
-**Without resilience:**
-- Posts disappear
-- History is lost
-- Network fragments
+Relay selection improves flexibility but does not guarantee that any public relay is
+reachable, well behaved, or willing to store a given event.
 
-**With Hyfae:**
-- Users have local caches
-- Friends sync content P2P
-- Network rebuilds when relays return
+## Two-phase event backfill
 
-## Local caching
+Backfill retrieves events missing from the local store:
 
-Every Hyfae node caches content locally:
+1. **Discover:** publish a bounded request for the event IDs, author history, replies,
+   or search results you want. Peers answer with identifiers they hold.
+2. **Fetch:** request the original signed events you still need. Serving peers
+   republish them through relay fulfillment.
 
-| Content type | Cache priority | Retention |
-|--------------|----------------|-----------|
-| Own posts | Critical | Forever |
-| Direct friends | High | 1 year |
-| Friend-of-friend | Medium | 90 days |
-| Matching Needs | High | Until Need expires |
-| Random public | Low | 7 days |
-| Blocked users | Never | - |
+Responses are bound to relay provenance observed by the responder, not a
+requester-supplied destination. An open request is evidence that recovery is being
+attempted, not proof that the content will be found.
 
-## Selective replication
+Direct WebRTC event transfer is retired. Read the current
+[content-request protocol](https://github.com/nod3zer0/hyfae_v2/blob/main/docs/nips/content-requests.md)
+for wire-level details.
 
-Not everything gets cached. Hyfae only stores content that matches:
+## Media fetch ladder
 
-1. **Trust criteria** — From friends or trusted sources
-2. **Interest criteria** — Matching your declared Needs
-3. **Storage budget** — Within your configured limits
+Attachments are referenced by events, but their bytes travel separately:
 
-```
-Incoming event
-    │
-    ├── From trusted friend? ──► Cache (high priority)
-    │
-    ├── Matches active Need? ──► Cache (high priority)
-    │
-    ├── Friend-of-friend? ──► Cache if space (medium)
-    │
-    └── Random stranger? ──► Usually skip
-```
+1. **Local storage:** use already held, content-addressed chunks.
+2. **WebRTC:** discover peers through relay-signaled messages and fetch media bytes.
+3. **HTTP/Blossom:** fall back to a configured media host when peer retrieval is not
+   enough. The mirror can also receive uploads.
 
-## Feed/leech tracking
+Retrieved bytes must match the expected hash before adoption. This protects content
+integrity; it does not make retrieval anonymous.
 
-Inspired by BitTorrent, Hyfae tracks contribution ratios:
+## Privacy and bandwidth boundaries
 
-| Ratio | Meaning | Effect |
-|-------|---------|--------|
-| > 2.0 | Net contributor | Priority sync, longer cache retention |
-| 1.0 - 2.0 | Balanced | Normal treatment |
-| 0.5 - 1.0 | Mostly leeching | Slightly lower priority |
-| < 0.5 | Heavy leech | Lower priority under load |
+Relays, WebRTC peers, STUN/TURN infrastructure, and HTTP/Blossom servers can observe
+different subsets of IP addresses, timing, identifiers, and requested content. Default
+public TURN and Blossom configuration involves third-party services.
 
-**Unlike BitTorrent, this is soft** — leeches still get content, just with lower priority during high load.
+Incoming attachments may schedule background retrieval before you open them. Per-fetch
+and cache limits do not constitute a total network-bandwidth budget. Setting the
+mirror to `off` disables mirror upload/fallback but does not remove metadata exposure
+from relays or WebRTC.
 
-## Relay seeding
+Remote retrieval also has documented redirect/DNS-rebinding hardening gaps. Do not
+deploy this prototype as an SSRF-hardened remote-content proxy. See
+[Limitations](../limitations/).
 
-When relays recover (or you join new ones), Hyfae re-uploads your cached content:
+## Storage and retention
 
-```
-Relay comes back online
-         │
-         ▼
-┌─────────────────────────────┐
-│ Check local cache for:      │
-│ • Your own posts            │
-│ • High-priority friend posts│
-│ • Content matching the relay│
-└─────────────────────────────┘
-         │
-         ▼
-    Batch upload to relay
-    (rate-limited to be nice)
-```
+Settings expose physical storage, retention scopes, cache purges, media budgets, and
+transport controls. Foreign content and rebuildable artifacts can be treated as a
+refetchable cache; rediscovery is not guaranteed.
 
-## P2P backup sync
-
-For critical content, sync directly with trusted friends:
-
-```
-Alice                                    Bob
-  │                                       │
-  │──── SyncRequest (since: last_sync) ──►│
-  │                                       │
-  │◄─── Stream of events ─────────────────│
-  │     (friend posts, reactions, etc.)   │
-  │                                       │
-  │  [Both now have each other's content] │
-```
-
-This works even when all relays are down.
-
-## Storage management
-
-Configure your cache budget:
-
-```yaml
-resilience:
-  cache:
-    max_size: 10GB
-    eviction_policy: "lru_trust_weighted"
-  budgets:
-    own_content: 1GB
-    friend_content: 5GB
-    need_content: 2GB
-    other: 2GB
-```
-
-When full, lowest-priority content is evicted first.
-
-## Recovery scenario
-
-Imagine all your relays go offline for a week:
-
-1. **Day 1-7**: You continue posting locally + to friends via P2P
-2. **Relays return**: Hyfae detects they're back
-3. **Auto-seed**: Your cached week of content uploads to relays
-4. **Friends help**: Others with overlapping caches also seed
-5. **Network rebuilds**: Within hours, content is widely available again
-
-The network has no single point of failure — it regenerates from the edges.
-
-## Storage metrics
-
-Track your cache health:
-
-| Metric | Healthy | Warning |
-|--------|---------|---------|
-| Cache utilization | < 70% | > 90% |
-| Eviction rate | < 1%/day | > 5%/day |
-| Friend content ratio | > 50% | < 30% |
-| Seeding success | > 80% | < 50% |
+Logical deletion does not necessarily shrink SQLite files immediately. Object counts,
+reusable pages, and physical compaction are separate concerns.

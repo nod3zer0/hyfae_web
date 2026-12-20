@@ -1,13 +1,1 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Roadmap on Hyfae</title>
-    <link>http://localhost:1313/roadmap/</link>
-    <description>Recent content in Roadmap on Hyfae</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>en</language>
-    <copyright>© 2026 </copyright>
-    <atom:link href="http://localhost:1313/roadmap/index.xml" rel="self" type="application/rss+xml" />
-    
-  </channel>
-</rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Current priorities on Hyfae</title><link>https://hyfae.network/roadmap/</link><description>Recent content in Current priorities on Hyfae</description><generator>Hugo -- gohugo.io</generator><language>en-US</language><copyright>© 2026</copyright><atom:link href="https://hyfae.network/roadmap/index.xml" rel="self" type="application/rss+xml"/></channel></rss>

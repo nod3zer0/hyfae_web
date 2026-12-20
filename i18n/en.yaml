@@ -1,0 +1,134 @@
+hero:
+  kicker: "Experimental Nostr client · open source"
+  title: "Topic-based feeds. Moderation you control."
+  subtitle: >-
+    Hyfae is a research prototype for people who want more than a chronological
+    feed without handing ranking to a platform. Subscribe to tags, rate quality
+    separately from agreement, and let your own trust network shape ordering and
+    moderation <strong>on your device</strong>.
+  open: "Open Hyfae"
+  docs: "Explore the docs"
+  note: >-
+    <strong>Not production-ready.</strong> Start with <em>Try the demo</em>: a
+    seeded local account that needs no keys or public relays.
+  device_label: "Hyfae demo feed on a phone"
+  image_alt: "The Hyfae demo feed showing topic tags, posts, trust indicators, and rating controls"
+  caption: "Actual demo feed · seeded locally, not a mockup"
+  facts_label: "Architecture at a glance"
+  fact_posts: "Posts & comments"
+  fact_relays: "Nostr relays"
+  fact_trust: "Trust & moderation"
+  fact_local: "Computed locally"
+  fact_media: "Media"
+
+features:
+  eyebrow: "What you can do"
+  title: "A feed you can inspect and adjust"
+  intro: "These are implemented prototype features, not promises about a future network."
+  f1_title: "Follow topics, not just accounts"
+  f1_body: "Every post has at least one tag. Tags are flat, global, ownerless communities: subscribe to a topic, browse Discover, or save posts for later. Following a person remains a separate choice."
+  f2_title: "Separate quality from agreement"
+  f2_body: "The rating compass records two judgments: whether a post is well-made and whether you agree with it. Quality contributes to trust evidence. Agreement stays a stated opinion; Hyfae never averages it into “truth.”"
+  f3_title: "Trust people by topic"
+  f3_body: "Evidence about someone’s cooking posts need not affect their science posts. Per-tag trust includes uncertainty and decay, so “unknown” is not the same as “negative.” Your network map makes the local graph inspectable."
+  f4_title: "Apply your own moderation"
+  f4_body: "Flags and votes are evidence, not global verdicts. Your trust graph and settings determine whether content gets a badge, warning, blur, or hidden state. Mute and block provide direct local controls; a hidden-content log records effects."
+  f5_title: "Recover history and search locally"
+  f5_body: "Relay convergence discovers useful relays, while two-phase backfill requests missing signed events. SQLite FTS5 searches cached posts, people, and tags quickly. An empty result does not mean an event does not exist elsewhere."
+  f6_title: "Fetch media over more than one route"
+  f6_body: "Attachments resolve from verified local chunks, then relay-signaled WebRTC peers, then HTTP/Blossom. Hash verification checks integrity. It does not hide your IP address or request timing from relays, peers, or media hosts."
+  footnote: "Also implemented: NIP-22 comment threads, NIP-52 calendar events and RSVPs, notifications, multiple account slots, and English/Czech localization."
+  footnote_link: "See the documentation for boundaries and details"
+
+compare:
+  eyebrow: "Why use it"
+  title: "The difference is the trust model, not just decentralization"
+  intro: "Nostr already provides portable keys and relay choice. Hyfae experiments with what the client can build on top of them."
+  area: "Area"
+  common: "Common default"
+  approach: "Hyfae’s approach"
+  feed_label: "Feed ordering"
+  feed_common: "Mainstream platforms use a hosted ranking service. Nostr clients vary: chronological, custom, and social-graph feeds all exist."
+  feed_hyfae: "On-device ordering using per-tag trust, traction, and read state. The evidence and graph remain inspectable."
+  ratings_label: "Ratings"
+  ratings_common: "A like, reaction, or single score often has to carry every kind of judgment."
+  ratings_hyfae: "Quality and Agreement are independent. Disagreement does not automatically mean low quality."
+  moderation_label: "Moderation"
+  moderation_common: "Platform policy, relay policy, mutes, reports, labels, and social-graph filters—depending on the service or client."
+  moderation_hyfae: "Viewer-local flags and votes weighted by per-tag trust, plus direct mute/block controls and curated moderation lists."
+  media_label: "Media"
+  media_common: "A platform CDN, media host, proxy, or Blossom server."
+  media_hyfae: "Local verified bytes first, peer WebRTC second, HTTP/Blossom fallback third."
+  note_title: "Where Hyfae does not have the advantage"
+  note_body: >-
+    Amethyst, Coracle, and Snort already offer useful combinations of labels,
+    social-graph filtering, custom feeds, and mature messaging. Hyfae’s specific
+    research contribution is the <strong>combination</strong> of topic-scoped subjective
+    trust, separate Quality/Agreement ratings, and peer media resource sharing.
+    Its NIP-10 thread and NIP-17 direct-message interoperability is weaker than
+    established clients. It is a prototype, not a blanket upgrade.
+  link: "Check protocol compatibility"
+
+how:
+  eyebrow: "How it works"
+  title: "Relays carry events. Your device decides what they mean."
+  s1_title: "Publish with a topic"
+  s1_body: "Create or restore a Nostr identity, then publish a signed kind-1 post with at least one tag. Regular accounts send events through configured Nostr relays. Comments use NIP-22."
+  s2_title: "Build local evidence"
+  s2_body: "Follows, Quality ratings, flags, and votes give the client evidence to work with. Trust shares are public signed events, so they can reveal social judgments as well as connections."
+  s3_title: "Read through your own settings"
+  s3_body: "The Go engine composes feeds and applies moderation on your device. Another reader can see a different order or label state from the same public events. Neither view is a global truth score."
+  arch_label: "Current system architecture"
+  events_label: "Signed events"
+  relays: "Nostr relays"
+  engine: "Go engine"
+  interface: "Flutter interface"
+  local_label: "Local data"
+  local_value: "Per-account SQLite · FTS5 search · sealed identity keys"
+  media_label: "Media bytes"
+  media_value: "Local chunks → relay-signaled WebRTC → HTTP/Blossom"
+  arch_body: "Native builds call the same engine through C FFI; the browser compiles it to WebAssembly. There is no Hyfae HTTP server between the interface and engine. Direct WebRTC transfer of ordinary events and the old Yggdrasil/libp2p transport are retired."
+  link: "Read the architecture guide"
+
+download:
+  eyebrow: "Try it"
+  title: "Start with the demo. Create an identity later."
+  feature_title: "Open the browser client, then choose “Try the demo”"
+  feature_body: "The demo seeds real engine modules with local posts, tags, ratings, moderation, media, and notifications. Bootstrap relays are disabled. It demonstrates local behavior—not live delivery between devices."
+  open: "Open Hyfae"
+  build: "Build from source"
+  browser: "Browser"
+  available: "Available"
+  browser_note: "Chromium is the tested browser shape; a cross-browser matrix is not claimed."
+  linux: "Linux desktop"
+  build_source: "Build from source"
+  linux_note: "The strongest recorded runtime evidence is on Linux."
+  android_note: "Engine/media paths were exercised; no stable, updateable signed release is published here."
+  not_verified: "Not verified"
+  other_note: "Build or runner files are not equivalent to runtime validation."
+  caveat_title: "Know the boundaries first"
+  c1: "<strong>Research prototype:</strong> human usability and real-world social effects remain unproven."
+  c2: "<strong>Not anonymous:</strong> relays, peers, TURN, and Blossom services observe network metadata."
+  c3: "<strong>Local content is not application-layer encrypted:</strong> sealing your key does not encrypt the SQLite content database."
+  c4: "<strong>Identity recovery is your responsibility:</strong> keep the recovery phrase or encrypted key backup private and available."
+  c5: "<strong>Partial interoperability and unfinished DMs:</strong> read the details before relying on cross-client threads or private messaging."
+  limitations_link: "Read all current limitations"
+
+cta:
+  eyebrow: "Inspect the evidence"
+  title: "The code and the caveats are public."
+  body: "Hyfae is a master’s thesis prototype. The implementation, protocol drafts, evaluation, and negative results are available alongside the source."
+  source: "Source code"
+  docs: "Documentation wiki"
+  evaluation: "Evaluation and negative results"
+
+docs:
+  nav_label: "Documentation navigation"
+  title: "Documentation"
+  overview: "Overview"
+  canonical: "Canonical source docs"
+  eyebrow: "Hyfae documentation"
+  toc: "On this page"
+  note: "This wiki summarizes the current implementation. The documents beside the source code are canonical when behavior changes."
+  source: "Source"
+  default_source: "project documentation"

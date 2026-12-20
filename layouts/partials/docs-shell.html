@@ -1,0 +1,45 @@
+{{ $current := .RelPermalink }}
+{{ $docsHome := "/docs/" | relLangURL }}
+{{ $pages := where .Site.RegularPages "Section" "docs" }}
+<div class="docs-page">
+  <div class="docs-layout">
+    <aside class="docs-sidebar" aria-label="{{ i18n "docs.nav_label" }}">
+      <p class="docs-sidebar-title">{{ i18n "docs.title" }}</p>
+      <nav>
+        <a href="{{ $docsHome }}" {{ if eq $current $docsHome }}aria-current="page"{{ end }}>{{ i18n "docs.overview" }}</a>
+        {{ range $pages.ByWeight }}
+          <a href="{{ .RelPermalink }}" {{ if eq $current .RelPermalink }}aria-current="page"{{ end }}>{{ .Title }}</a>
+        {{ end }}
+      </nav>
+      <div class="docs-sidebar-source">
+        <a href="{{ .Site.Params.contact.github }}/tree/main/docs">{{ i18n "docs.canonical" }} ↗</a>
+      </div>
+    </aside>
+
+    <div class="docs-main">
+      <header class="docs-header">
+        <span class="hyfae-eyebrow">{{ i18n "docs.eyebrow" }}</span>
+        <h1>{{ .Title }}</h1>
+        {{ with .Params.description }}<p class="docs-description">{{ . }}</p>{{ end }}
+      </header>
+
+      <div class="docs-content-layout">
+        <article class="docs-content">
+          {{ .Content }}
+        </article>
+        {{ $showToc := .Params.showTableOfContents | default true }}
+        {{ if and $showToc (in .TableOfContents "<ul") }}
+        <aside class="docs-toc" aria-label="{{ i18n "docs.toc" }}">
+          <span class="docs-toc-title">{{ i18n "docs.toc" }}</span>
+          <nav>{{ .TableOfContents }}</nav>
+        </aside>
+        {{ end }}
+      </div>
+
+      <footer class="docs-source-note">
+        {{ i18n "docs.note" }}
+        {{ with .Params.source }}<br><a href="{{ . }}">{{ i18n "docs.source" }}: {{ $.Params.sourceLabel | default (i18n "docs.default_source") }} ↗</a>{{ end }}
+      </footer>
+    </div>
+  </div>
+</div>

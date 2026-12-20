@@ -1,0 +1,135 @@
+hero:
+  kicker: "Experimentální Nostr klient · otevřený zdrojový kód"
+  title: "Feedy podle témat. Moderaci řídíte vy."
+  subtitle: >-
+    Hyfae je výzkumný prototyp pro lidi, kteří chtějí víc než chronologický feed,
+    ale nechtějí řazení svěřit platformě. Odebírejte štítky, hodnoťte kvalitu
+    odděleně od souhlasu a nechte vlastní síť důvěry utvářet řazení a moderaci
+    <strong>přímo ve vašem zařízení</strong>.
+  open: "Otevřít Hyfae"
+  docs: "Prozkoumat dokumentaci"
+  note: >-
+    <strong>Není připraveno pro produkční použití.</strong> Začněte volbou
+    <em>Vyzkoušet demo</em>: vytvoří se místní účet s ukázkovými daty, který
+    nepotřebuje klíče ani veřejná relé.
+  device_label: "Demo feed Hyfae na telefonu"
+  image_alt: "Demo feed Hyfae s tematickými štítky, příspěvky, ukazateli důvěry a ovládáním hodnocení"
+  caption: "Skutečný demo feed · místní ukázková data, ne maketa"
+  facts_label: "Architektura v kostce"
+  fact_posts: "Příspěvky a komentáře"
+  fact_relays: "Nostr relé"
+  fact_trust: "Důvěra a moderace"
+  fact_local: "Počítáno v zařízení"
+  fact_media: "Média"
+
+features:
+  eyebrow: "Co můžete dělat"
+  title: "Feed, který můžete zkoumat a upravovat"
+  intro: "Jde o funkce implementované v prototypu, ne o sliby budoucí sítě."
+  f1_title: "Sledujte témata, ne jen účty"
+  f1_body: "Každý příspěvek má alespoň jeden štítek. Štítky jsou ploché, globální komunity bez vlastníka: téma můžete odebírat, procházet Objevovat nebo ukládat příspěvky na později. Sledování osoby zůstává samostatnou volbou."
+  f2_title: "Oddělte kvalitu od souhlasu"
+  f2_body: "Kompas hodnocení zaznamenává dva úsudky: zda je příspěvek dobře zpracovaný a zda s ním souhlasíte. Kvalita vytváří důkazy důvěry. Souhlas zůstává vaším vyjádřeným postojem; Hyfae z něj nikdy nepočítá „pravdu“."
+  f3_title: "Důvěřujte lidem podle tématu"
+  f3_body: "Důkazy o něčích příspěvcích o vaření nemusí ovlivnit důvěru v příspěvky o vědě. Důvěra u jednotlivých štítků zahrnuje nejistotu a časový úbytek, takže „neznámý“ není totéž co „negativní“. Mapa sítě umožňuje zkoumat místní graf."
+  f4_title: "Nastavte si vlastní moderaci"
+  f4_body: "Označení a hlasy jsou důkazy, ne globální verdikty. Vaše síť důvěry a nastavení rozhodnou, zda se obsah označí odznakem, varováním, rozostřením nebo skrytím. Ztlumení a blokování nabízejí přímou místní kontrolu; deník skrytého obsahu zaznamenává účinky."
+  f5_title: "Obnovte historii a hledejte lokálně"
+  f5_body: "Konvergence relé objevuje užitečná relé a dvoufázové doplňování vyžádá chybějící podepsané události. SQLite FTS5 rychle prohledává uložené příspěvky, osoby a štítky. Prázdný výsledek neznamená, že událost jinde neexistuje."
+  f6_title: "Stahujte média více cestami"
+  f6_body: "Přílohy se načítají z ověřených místních částí, potom přes WebRTC signalizované relé a nakonec přes HTTP/Blossom. Ověření hashe kontroluje integritu. Neskrývá vaši IP adresu ani čas požadavku před relé, uživateli nebo mediálními hosty."
+  footnote: "Další implementované funkce: vlákna komentářů NIP-22, kalendářní události a RSVP NIP-52, oznámení, více místních pozic účtů a anglická/česká lokalizace."
+  footnote_link: "Podrobnosti a omezení najdete v dokumentaci"
+
+compare:
+  eyebrow: "Proč Hyfae používat"
+  title: "Rozdíl je v modelu důvěry, ne jen v decentralizaci"
+  intro: "Nostr už nabízí přenositelné klíče a volbu relé. Hyfae zkoumá, co na nich může klient postavit."
+  area: "Oblast"
+  common: "Běžný přístup"
+  approach: "Přístup Hyfae"
+  feed_label: "Řazení feedu"
+  feed_common: "Hlavní platformy používají řazení na vlastních serverech. Nostr klienti se liší: existují chronologické, vlastní i sociálním grafem řízené feedy."
+  feed_hyfae: "Řazení v zařízení podle důvěry u jednotlivých štítků, aktivity a stavu přečtení. Důkazy a graf zůstávají kontrolovatelné."
+  ratings_label: "Hodnocení"
+  ratings_common: "Lajk, reakce nebo jediné skóre často musí vyjadřovat všechny druhy úsudku."
+  ratings_hyfae: "Kvalita a Souhlas jsou nezávislé. Nesouhlas automaticky neznamená nízkou kvalitu."
+  moderation_label: "Moderace"
+  moderation_common: "Pravidla platformy či relé, ztlumení, hlášení, štítky a filtry sociálního grafu — podle služby nebo klienta."
+  moderation_hyfae: "Místní označení a hlasy vážené důvěrou u jednotlivých štítků, přímé ztlumení/blokování a kurátorované seznamy moderace."
+  media_label: "Média"
+  media_common: "CDN platformy, mediální host, proxy nebo Blossom server."
+  media_hyfae: "Nejprve ověřené místní bajty, potom WebRTC mezi uživateli a nakonec HTTP/Blossom."
+  note_title: "Kde Hyfae výhodu nemá"
+  note_body: >-
+    Amethyst, Coracle a Snort již nabízejí užitečné kombinace štítků, filtrování
+    podle sociálního grafu, vlastních feedů a vyzrálého zasílání zpráv. Specifickým
+    výzkumným přínosem Hyfae je <strong>kombinace</strong> subjektivní důvěry vázané
+    na témata, odděleného hodnocení Kvality a Souhlasu a sdílení mediálních zdrojů
+    mezi uživateli. Kompatibilita vláken NIP-10 a soukromých zpráv NIP-17 je slabší
+    než u zavedených klientů. Jde o prototyp, ne o všeobecně lepší náhradu.
+  link: "Zkontrolovat kompatibilitu protokolů"
+
+how:
+  eyebrow: "Jak to funguje"
+  title: "Relé přenášejí události. Vaše zařízení rozhoduje, co znamenají."
+  s1_title: "Publikujte s tématem"
+  s1_body: "Vytvořte nebo obnovte Nostr identitu a publikujte podepsaný příspěvek kind-1 s alespoň jedním štítkem. Běžné účty posílají události přes nastavená Nostr relé. Komentáře používají NIP-22."
+  s2_title: "Vytvářejte místní důkazy"
+  s2_body: "Sledování, hodnocení Kvality, označení a hlasy poskytují klientovi důkazy. Sdílení důkazů důvěry má podobu veřejných podepsaných událostí, takže může odhalovat jak spojení, tak sociální úsudky."
+  s3_title: "Čtěte podle vlastního nastavení"
+  s3_body: "Go engine skládá feedy a aplikuje moderaci ve vašem zařízení. Jiný čtenář může ze stejných veřejných událostí vidět odlišné pořadí nebo označení. Ani jeden pohled není globální skóre pravdy."
+  arch_label: "Současná architektura systému"
+  events_label: "Podepsané události"
+  relays: "Nostr relé"
+  engine: "Go engine"
+  interface: "Rozhraní Flutter"
+  local_label: "Místní data"
+  local_value: "SQLite pro každý účet · vyhledávání FTS5 · zapečetěné klíče identity"
+  media_label: "Bajty médií"
+  media_value: "Místní části → WebRTC signalizované relé → HTTP/Blossom"
+  arch_body: "Nativní sestavení volají stejný engine přes C FFI; prohlížeč jej kompiluje do WebAssembly. Mezi rozhraním a enginem není žádný HTTP server Hyfae. Přímý přenos běžných událostí přes WebRTC a starý transport Yggdrasil/libp2p jsou vyřazené."
+  link: "Přečíst průvodce architekturou"
+
+download:
+  eyebrow: "Vyzkoušejte to"
+  title: "Začněte demem. Identitu vytvořte později."
+  feature_title: "Otevřete webového klienta a zvolte „Vyzkoušet demo“"
+  feature_body: "Demo naplní skutečné moduly enginu místními příspěvky, štítky, hodnoceními, moderací, médii a oznámeními. Startovací relé jsou vypnutá. Ukazuje místní chování — ne živé doručování mezi zařízeními."
+  open: "Otevřít Hyfae"
+  build: "Sestavit ze zdroje"
+  browser: "Prohlížeč"
+  available: "Dostupné"
+  browser_note: "Testovaným prostředím je Chromium; kompatibilita napříč prohlížeči není prokázána."
+  linux: "Linux desktop"
+  build_source: "Sestavit ze zdroje"
+  linux_note: "Nejpřesvědčivější zdokumentované důkazy běhu jsou z Linuxu."
+  android_note: "Cesty enginu a médií byly ověřovány; stabilní podepsaná verze s možností aktualizací zde není publikovaná."
+  not_verified: "Neověřeno"
+  other_note: "Existence sestavení nebo runneru není totéž jako ověření běhu."
+  caveat_title: "Hranice, které byste měli znát"
+  c1: "<strong>Výzkumný prototyp:</strong> použitelnost pro lidi a skutečné společenské účinky nejsou prokázány."
+  c2: "<strong>Není anonymní:</strong> relé, uživatelé, TURN a Blossom služby vidí síťová metadata."
+  c3: "<strong>Místní obsah není šifrovaný na úrovni aplikace:</strong> zapečetění klíče nešifruje databázi SQLite s obsahem."
+  c4: "<strong>Obnovení identity je vaše odpovědnost:</strong> uchovejte si soukromou a dostupnou obnovovací frázi nebo šifrovanou zálohu klíče."
+  c5: "<strong>Částečná interoperabilita a nedokončené soukromé zprávy:</strong> přečtěte si podrobnosti, než se spolehnete na vlákna mezi klienty nebo soukromou komunikaci."
+  limitations_link: "Přečíst všechna aktuální omezení"
+
+cta:
+  eyebrow: "Zkontrolujte důkazy"
+  title: "Kód i jeho omezení jsou veřejné."
+  body: "Hyfae je prototyp magisterské diplomové práce. Implementace, návrhy protokolů, vyhodnocení a negativní výsledky jsou dostupné spolu se zdrojovým kódem."
+  source: "Zdrojový kód"
+  docs: "Dokumentační wiki"
+  evaluation: "Vyhodnocení a negativní výsledky"
+
+docs:
+  nav_label: "Navigace dokumentace"
+  title: "Dokumentace"
+  overview: "Přehled"
+  canonical: "Kanonická zdrojová dokumentace"
+  eyebrow: "Dokumentace Hyfae"
+  toc: "Na této stránce"
+  note: "Tato wiki shrnuje aktuální implementaci. Při změnách chování je závazná dokumentace uložená vedle zdrojového kódu."
+  source: "Zdroj"
+  default_source: "projektová dokumentace"

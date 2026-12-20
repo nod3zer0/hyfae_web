@@ -1,29 +1,39 @@
 ---
-title: "Why we're building Hyfae"
-date: 2026-02-27
-tags: ["announcement", "architecture"]
-summary: "The forest was poisoned. So we went underground."
+title: "What Hyfae is—and what it is not"
+date: 2026-12-20
+tags: ["architecture", "project-status"]
+summary: "A concise status update grounded in the current implementation and its documented limits."
 ---
 
-## The problem with the surface
+Hyfae is now an experimental **Nostr client with topic-scoped trust and viewer-local
+moderation**. The earlier native Yggdrasil/libp2p event network, dual identity model,
+and collaborative wiki/fact-check surfaces are retired.
 
-Every major social network today follows the same pattern: a corporation owns the servers, the data, and the algorithm. They decide what you see, who you can reach, and when your account disappears. Your social connections are hostage to quarterly earnings.
+## Implemented in the current prototype
 
-We've watched platforms enshittify in real time. Feeds optimised for outrage instead of truth. Moderation policies that swing with political winds. APIs closed, third-party clients killed, data exports that conveniently lose everything important.
+- tagged feeds and NIP-22 comment threads;
+- separate Quality and Agreement ratings;
+- per-tag trust evidence with uncertainty, decay, and bounded propagation;
+- trust-aware flags and votes, local mute/block controls, and moderation inspection;
+- relay convergence and two-phase missing-event backfill;
+- local verified media, relay-signaled WebRTC, then HTTP/Blossom fallback;
+- local FTS5 search, calendar events/RSVPs, notifications, and multiple account slots.
 
-## Going underground
+Flutter presents the interface. A shared Go engine runs through native C FFI or browser
+WebAssembly, with per-account SQLite storage. Relays carry events; WebRTC carries media
+bytes only.
 
-Hyfae takes a different approach, inspired by how mycelium networks function in nature. A forest's underground fungal network has no central server. Each node connects to its neighbours. When one path is cut, signals reroute through others. The network as a whole is more resilient than any single part.
+## What remains unproven or unfinished
 
-We built Hyfae on two layers:
+Hyfae is not production-ready or anonymous. NIP-10 thread and NIP-17 messaging
+interoperability is partial, DMs have documented correctness limitations, and the local
+content database is not application-layer encrypted. Linux and Chromium have the
+strongest recorded runtime evidence.
 
-1. **A private P2P layer** where friends find each other and negotiate which relays to use. No central directory, no phone-number harvesting.
-2. **Standard Nostr relays** for content distribution. Your posts flow through relays you and your friends choose. Anyone can run a relay.
+The thesis simulations demonstrate viewer-specific behavior in tested configurations,
+not human social outcomes. Sustained-campaign containment remained incomplete, and
+some feed guards also demoted counter-speech.
 
-This means your data lives on your devices first, relays are just caches. No company can deplatform you because no company controls the network.
-
-## What's next
-
-We're in early development. The core protocol is working: nodes can discover friends, negotiate shared relays, and exchange content through the Nostr network. We have a testbed for running local simulations with multiple nodes and mock relays.
-
-Follow this blog for development updates, architecture deep-dives, and progress reports. Or better yet, check out the [source code](https://github.com/rceska/hyfae) and join us underground.
+Start with the **[documentation wiki](/docs/)**, read the explicit
+**[limitations](/docs/limitations/)**, or inspect the
+**[source and evaluation](https://github.com/nod3zer0/hyfae_v2)**.

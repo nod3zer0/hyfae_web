@@ -1,109 +1,63 @@
 ---
-title: "Identity System"
-date: 2026-02-27
-weight: 15
-summary: "One seed phrase, two identities. BIP39 derives both P2P and Nostr keys."
+title: "Identity & local data"
+description: "Nostr keys, recovery phrases, encrypted backups, browser signers, account slots, and the limits of local data protection."
+weight: 70
+source: "https://github.com/nod3zer0/hyfae_v2/blob/main/docs/using.md#create-or-restore-an-identity"
+sourceLabel: "docs/using.md — Create or restore an identity"
 ---
 
-Hyfae uses a **derived dual identity** system where a single BIP39 mnemonic seed generates two cryptographic keypairs.
+A Hyfae social identity is a Nostr secp256k1 keypair. There is no Hyfae account server
+and no support agent who can reset your credentials.
 
-## Why two identities?
+## Create, restore, or import
 
-| Identity | Algorithm | Optimized for |
-|----------|-----------|---------------|
-| **Ed25519** | EdDSA | P2P operations (faster, native to Yggdrasil) |
-| **secp256k1** | Schnorr/ECDSA | Nostr compatibility (NIP-06) |
+The account gate supports:
 
-This gives you the best of both worlds:
-- **Speed** — Ed25519 is ~3x faster for signing
-- **Compatibility** — secp256k1 works with all Nostr clients
-- **Single backup** — One seed phrase to remember
+- creating an identity protected by a local passphrase;
+- restoring a **NIP-06 recovery phrase**;
+- importing a **NIP-49 encrypted key backup**;
+- using a compatible **NIP-07 browser extension signer**.
 
-## Derivation paths
+Keep recovery material private and available. Restoring a key restores the identity,
+not every item of local content or every sent-message record.
 
-From a BIP39 mnemonic:
+The retired dual Nostr/Yggdrasil identity model is not part of the current app.
 
-```
-Master Seed (BIP39)
-    │
-    ├──► Ed25519:    m/44'/607'/0'/0'
-    │    (P2P identity for Yggdrasil, DMs)
-    │
-    └──► secp256k1:  m/44'/1237'/0'/0/0
-         (Nostr identity, NIP-06 compatible)
-```
+## Account slots are local custody records
 
-## Creating an identity
+A device can hold multiple account slots and delete them individually. A slot contains
+local custody and storage state; it is not a server-side account.
 
-When you create a new identity, Hyfae:
+Deleting a slot removes its local sealed key, database, cached media, and saved
+sign-in after confirmation. It cannot retract events already published or remove a
+key held by an external extension.
 
-1. Generates a random BIP39 mnemonic (24 words)
-2. Derives the master seed using PBKDF2
-3. Derives Ed25519 keypair (SLIP-0010)
-4. Derives secp256k1 keypair (BIP32/NIP-06)
+## What the passphrase protects
 
-## Backup and recovery
+Native identity keys are sealed with passphrase-based protection. Browser custody can
+also use IndexedDB/OPFS, an optional browser-wrapped “stay signed in” arrangement, or
+an external NIP-07 signer.
 
-Your identity is backed up as a **mnemonic phrase** (24 words):
+**The passphrase does not encrypt the content database.** Cached posts, notification
+payloads, and direct-message bodies in SQLite are not application-layer encrypted.
+Device sandboxing, browser-profile protection, and full-disk encryption are separate
+and necessary controls.
 
-```
-abandon ability able about above absent absorb abstract absurd abuse ...
-```
+## Public evidence is not private
 
-**Important:**
-- Write down your mnemonic on paper
-- Store it securely (not digitally)
-- Anyone with these words can access your identity
+Posts, follows, trust shares, ratings, and many moderation signals are public signed
+events. Trust shares can reveal judgments about other accounts as well as social
+connections. A sealed private key does not make this published evidence anonymous.
 
-To recover:
-1. Enter your mnemonic in the app
-2. Hyfae re-derives both keypairs
-3. Your identity is restored
+## Telemetry boundary
 
-## Identity linking
+If no telemetry endpoint is compiled into the build, the client sends no telemetry.
+When an endpoint is configured, study sharing starts on and can be disabled in
+Diagnostics; disabling it drops pending events.
 
-To prove both keys belong to the same person, Hyfae publishes an **identity link** event:
+Enabled study data can include screen or operation names, timestamps, relay hosts,
+pseudonymous graph structure, trust tags/scores, and local activity counts. Dynamic
+diagnostic strings can also contain identifiers or user-influenced text. “Content-free
+by construction” is therefore not an accurate guarantee.
 
-```json
-{
-  "kind": 30078,
-  "pubkey": "<nostr_pubkey>",
-  "tags": [
-    ["d", "identity-link"],
-    ["ed25519", "<ed25519_pubkey>"],
-    ["sig_ed25519", "<ed25519_signature_of_nostr_pubkey>"]
-  ]
-}
-```
-
-This creates bidirectional proof:
-- Nostr key signed the event containing Ed25519 key
-- Ed25519 key signed the Nostr key
-
-## Key formats
-
-| Format | Example | Used for |
-|--------|---------|----------|
-| Hex (Nostr) | `a1b2c3...` (64 chars) | API, internal |
-| npub | `npub1abc...` | Displaying Nostr pubkey |
-| nsec | `nsec1xyz...` | Exporting Nostr private key |
-| Ed25519 hex | `def456...` (64 chars) | P2P operations |
-
-## Multi-account support
-
-Need multiple personas? Derive additional accounts from the same seed:
-
-```
-Account 0: m/44'/607'/0'/0' + m/44'/1237'/0'/0/0
-Account 1: m/44'/607'/1'/0' + m/44'/1237'/1'/0/0
-Account 2: m/44'/607'/2'/0' + m/44'/1237'/2'/0/0
-```
-
-All accounts share the same backup (one mnemonic).
-
-## Security notes
-
-- Never share your mnemonic or nsec
-- Hyfae never transmits private keys over the network
-- Keys are stored encrypted locally (Argon2 + XChaCha20)
-- Use a passphrase for additional security (plausible deniability)
+Read [Limitations](../limitations/) before using a regular account with sensitive data.

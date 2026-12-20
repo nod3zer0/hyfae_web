@@ -1,200 +1,86 @@
 ---
-title: "Getting Started"
-date: 2026-02-27
-weight: 20
-summary: "Build and run Hyfae nodes, connect them as friends, and exchange messages."
+title: "Getting started"
+description: "Open the local demo, create or restore a Nostr identity, and make your first tagged post."
+weight: 10
+source: "https://github.com/nod3zer0/hyfae_v2/blob/main/docs/using.md"
+sourceLabel: "docs/using.md"
 ---
 
-## Prerequisites
+Hyfae is an experimental Nostr client. The safest way to inspect it is the
+deterministic local demo; a regular account connects to configured Nostr relays.
 
-| Tool | Minimum version | Notes |
-|------|----------------|-------|
-| Go | 1.25 | `go.mod` declares `go 1.25.6` |
-| `buf` or `protoc` | any | Only needed to regenerate protobuf code |
+## Try the demo
 
-## Building
+1. [Open the browser client](https://nod3zer0.github.io/hyfae_v2/).
+2. At the account gate, choose **Try the demo**.
+3. Browse the seeded tags, posts, ratings, moderation states, media, and notifications.
 
-```sh
-# Generate protobuf code + build all binaries
-make
+The demo uses a separate deterministic account and an in-memory fake network.
+Bootstrap relays are disabled. Resetting or deleting its account slot does not affect
+another account.
 
-# Or build individually
-make build-hyfae
-make build-testbed
+**What the demo proves:** you can inspect the behavior of the real local engine
+without keys or public infrastructure. **What it does not prove:** live delivery
+between devices or the availability of any external relay.
 
-# Run tests
-make test
-```
+## Use a regular account
 
-Binaries are written to `bin/`.
+At the account gate, choose one of the supported paths:
 
-## Running a node
+- **Create account** and set a local passphrase.
+- Restore a **NIP-06 recovery phrase**.
+- Import a **NIP-49 encrypted key backup**.
+- In the browser, use a compatible **NIP-07 extension signer**.
 
-```sh
-./bin/hyfae [flags]
-```
+Write the recovery phrase down and keep it private. There is no service provider that
+can reset your identity for you. Restoring a key does not reconstruct every piece of
+local content; in particular, sent direct-message history currently depends on the
+sender's local database.
 
-| Flag | Default | Description |
-|------|---------|-------------|
-| `-data` | `./data/hyfae` | Directory for BadgerDB storage |
-| `-listen` | `[::1]:9001` | IPv6 TCP listen address |
-| `-friends` | *(empty)* | Comma-separated `pubkey@address` list |
-| `-host-relay` | `false` | Enable embedded Nostr relay |
-| `-relay-addr` | `:9737` | Address for embedded relay |
-| `-relay-mode` | `friends_only` | Relay access mode (public/friends_only/private) |
+Hyfae supports multiple local account slots. Deleting a slot removes its local sealed
+key, database, cached media, and saved sign-in after confirmation. It does not retract
+events already published or delete a key held by a browser extension.
 
-Each node prints its identity on startup:
+## Follow a topic and post
 
-```
-Identity created from new seed
-Nostr pubkey (npub): npub1abc...
-Nostr pubkey (hex):  abc123...
-Ed25519 pubkey:      def456...
-P2P address:         [::1]:9001
-Share with friends:  def456...@[::1]:9001
-```
+1. Open the tag surfaces to browse or subscribe to topics.
+2. Compose a post and add **at least one tag**.
+3. Publish it through the configured relays.
+4. Open a post to read its NIP-22 comment thread or add a two-axis rating.
 
-## Connecting two nodes
+Tags are global, flat, ownerless topic communities—not moderated subreddits with an
+owner. A **subscription** concerns content such as a tag or thread; a **follow**
+concerns a person.
 
-```sh
-# Terminal 1 - Alice
-./bin/hyfae -listen [::1]:9001 -data ./data/alice
+## Build the current source
 
-# Terminal 2 - Bob (use Alice's Ed25519 pubkey)
-./bin/hyfae -listen [::1]:9002 -data ./data/bob \
-  -friends <alice-ed25519-pubkey>@[::1]:9001
-```
+Prerequisites include Go, Flutter, and platform-specific tools. See the canonical
+[building guide](https://github.com/nod3zer0/hyfae_v2/blob/main/docs/building.md) for exact
+versions and native dependencies.
 
-## Hosting a relay for friends
+### Browser development build
 
 ```sh
-# Run with embedded relay enabled
-./bin/hyfae -host-relay -relay-mode friends_only
-
-# Your friends can connect to: ws://your-ip:9737
+make -C backend wasm
+cd frontend
+flutter pub get
+flutter run -d chrome
 ```
 
-## Using the testbed
-
-The testbed spawns multiple simulated nodes in-process for local testing.
+### Linux development build
 
 ```sh
-sudo ./bin/testbed
+make -C backend all
+cd frontend
+flutter pub get
+flutter run -d linux
 ```
 
-> Root may be required for network interface setup.
+The browser compiles the Go engine to WebAssembly. Linux links the same engine through
+a native C ABI. There is no local HTTP server between the interface and engine.
 
-### Quick start
+## Which build am I running?
 
-```
-spawn 4                    # Create 4 nodes
-mesh                       # Connect all as friends
-nrelays 2                  # Spawn 2 mock Nostr relays
-nostrconnect 0 ws://127.0.0.1:9700
-nostrconnect 1 ws://127.0.0.1:9700
-nostrpost 0 Hello world!   # Post via Nostr
-nstats                     # Check relay stats
-```
-
-### Testing the full architecture
-
-```
-# Generate a complete random network
-gennetwork 10 3 0.4 0.3 5 3 2
-# 10 nodes, 3 relays, 40% friends, 30% trust, 5 forums, 3 circles, 2 relays/node
-
-# Or step by step with quicknet
-quicknet 5 3 0.3           # 5 nodes, 3 relays, 30% friend density
-
-# Connect all nodes to all relays
-relayurls                  # List available relay URLs
-connectrelays              # Connect all nodes
-
-# Test relay negotiation
-showneg 0                  # Show node 0's negotiator state
-showrelays 0               # Show which relays node 0 uses
-
-# Test Nostr posting
-nostrpost 0 "Hello from node 0!"
-nostrpost 1 "Reply from node 1!"
-nstats                     # See events on relays
-
-# Test Web of Trust
-trust 0 1 0.8              # Node 0 trusts node 1 at 0.8
-showtrust 0                # Show node 0's trust relationships
-
-# Test Discovery
-joinforum 0 tech           # Node 0 joins "tech" forum
-forums 0                   # List node 0's forums
-discoverystats 0           # Show discovery statistics
-
-# Test Circles
-createcircle 0 "close-friends" 1 2 3   # Create circle with members
-circles 0                  # List node 0's circles
-
-# Test Cache
-cachestats 0               # Show cache statistics
-```
-
-### Key testbed commands
-
-| Command | Description |
-|---------|-------------|
-| `spawn N` | Create N nodes |
-| `link A B` | Make A and B friends |
-| `mesh` / `chain` / `ring` | Connect all nodes in topology |
-| `nrelays N` | Spawn N mock Nostr relays |
-| `nostrconnect # url` | Connect node to relay |
-| `nostrpost # text` | Post via Nostr |
-| `nstats` | Show relay statistics |
-| `gennetwork [n] [r] [f] [t] [fo] [c] [rpn]` | Generate random network |
-| `relayurls` | List mock relay URLs |
-| `connectrelays` | Connect all nodes to relays |
-| `trust # target score` | Set trust (-1.0 to 1.0) |
-| `showtrust #` | Show trust relationships |
-| `createcircle # name members...` | Create audience circle |
-| `cachestats #` | Show cache statistics |
-| `help` | Full command list |
-
-## Configuration presets
-
-Hyfae supports different deployment modes:
-
-**Full node** (desktop/server):
-```yaml
-modules:
-  p2p: true
-  nostr: true
-  trust: true
-  files: true
-  relay: true
-  resilience: true
-```
-
-**Mobile client** (lightweight):
-```yaml
-modules:
-  p2p: false
-  nostr: true
-  trust: true
-  files: false
-  relay: false
-  resilience: true
-  cache:
-    max_size: 1GB
-```
-
-**Relay-only** (community server):
-```yaml
-modules:
-  nostr: true
-  relay: true
-  # Everything else disabled
-```
-
-## Next steps
-
-- Read the [Architecture Overview]({{< ref "docs/architecture" >}}) to understand the two-layer design
-- Learn about [Identity]({{< ref "docs/identity" >}}) — how keys are derived
-- Explore [Web of Trust]({{< ref "docs/trust" >}}) — how trust scoring works
-- See [Applications]({{< ref "docs/applications" >}}) — what you can build
+Open **Settings → About** and find the build stamp below the version. Include that
+stamp and the platform tier in bug reports. `dev` identifies an unstamped development
+build.

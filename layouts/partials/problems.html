@@ -1,56 +1,30 @@
-<section class="hyfae-section hyfae-problems" id="why">
+<section class="hyfae-section hyfae-compare" id="compare">
   <div class="hyfae-container">
-    <div class="hyfae-lede">
-      <div class="hyfae-lede-head">
-        <span class="hyfae-eyebrow">Why another network</span>
-        <h2 class="hyfae-section-title">Take away the operator and the moderation desk goes with it</h2>
-      </div>
-      <div class="hyfae-lede-body">
-        <figure class="hyfae-quote hyfae-reveal">
-          On the platforms most people use, the decision of what counts as true is
-          made where the largest audience can be reached, by people the audience
-          did not choose.
-          <figcaption>From the research behind Hyfae</figcaption>
-        </figure>
+    <span class="hyfae-eyebrow">{{ i18n "compare.eyebrow" }}</span>
+    <h2 class="hyfae-section-title hyfae-reveal">{{ i18n "compare.title" }}</h2>
+    <p class="hyfae-section-sub hyfae-reveal">{{ i18n "compare.intro" }}</p>
 
-        <ol class="hyfae-arglist">
-          <li class="hyfae-reveal">
-            <h3>The centre keeps coming back</h3>
-            <p>
-              A peer-to-peer network drops the company, and with it the moderation
-              queue, the fact-checks and the edit history. Federated platforms put
-              those back by handing them to an instance operator, which restores the
-              centre the network was built to avoid. Bluesky is technically
-              decentralised and practically not: most of its users sit on one
-              server, behind one relay, reading through one AppView.
-            </p>
-          </li>
-          <li class="hyfae-reveal">
-            <h3>Uncensored is not the same as trustworthy</h3>
-            <p>
-              Take moderation away and you get a vacuum, which fills with whatever
-              scales best. Privacy and decentralisation are necessary and they do
-              not tell you whether a claim is any good. Both halves have to be built.
-            </p>
-          </li>
-          <li class="hyfae-reveal">
-            <h3>A single trust score flattens people</h3>
-            <p>
-              Alice trusts Bob 0.8. Trust about what? A friend who is careful about
-              bicycle maintenance is not thereby an authority on vaccination, and a
-              real network of friends already carries that distinction. Collapsing it
-              into one number throws the useful part away.
-            </p>
-          </li>
-          <li class="hyfae-reveal">
-            <h3>Arguments never settle</h3>
-            <p>
-              The same debate is re-fought forever because the medium keeps the
-              conversation and not what the conversation reached. Nothing accumulates.
-            </p>
-          </li>
-        </ol>
-      </div>
+    <div class="hyfae-table-wrap hyfae-reveal">
+      <table class="hyfae-comparison-table">
+        <thead>
+          <tr><th scope="col">{{ i18n "compare.area" }}</th><th scope="col">{{ i18n "compare.common" }}</th><th scope="col">{{ i18n "compare.approach" }}</th></tr>
+        </thead>
+        <tbody>
+          {{ range slice "feed" "ratings" "moderation" "media" }}
+          <tr>
+            <th scope="row">{{ i18n (printf "compare.%s_label" .) }}</th>
+            <td data-label="{{ i18n "compare.common" }}">{{ i18n (printf "compare.%s_common" .) }}</td>
+            <td data-label="Hyfae">{{ i18n (printf "compare.%s_hyfae" .) }}</td>
+          </tr>
+          {{ end }}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="hyfae-comparison-note hyfae-reveal">
+      <h3>{{ i18n "compare.note_title" }}</h3>
+      <p>{{ i18n "compare.note_body" | safeHTML }}</p>
+      <a href="{{ "/docs/interoperability/" | relLangURL }}">{{ i18n "compare.link" }}</a>
     </div>
   </div>
 </section>
