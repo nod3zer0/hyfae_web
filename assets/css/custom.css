@@ -356,6 +356,25 @@ body:has(.hyfae-hero) .main-menu {
   border-block: 1px solid var(--hyfae-line);
   background: var(--hyfae-surface);
 }
+.hyfae-ad-free {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 32px;
+  padding: 20px 22px;
+  border: 1px solid var(--hyfae-primary-a32);
+  border-radius: var(--hyfae-radius);
+  background: var(--hyfae-primary-a08);
+}
+.hyfae-ad-free strong {
+  color: var(--hyfae-primary);
+  font-size: 1.2rem;
+  font-weight: 650;
+}
+.hyfae-ad-free span {
+  color: var(--hyfae-muted-strong);
+  font-size: var(--hyfae-small);
+  line-height: 1.65;
+}
 .hyfae-table-wrap {
   border-top: 1px solid var(--hyfae-line-strong);
 }

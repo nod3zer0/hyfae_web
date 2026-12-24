@@ -1,1 +1,33 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Legacy on Hyfae</title><link>https://hyfae.network/cs/tags/legacy/</link><description>Recent content in Legacy on Hyfae</description><generator>Hugo -- gohugo.io</generator><language>cs-CZ</language><copyright>© 2026</copyright><lastBuildDate>Sat, 28 Feb 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://hyfae.network/cs/tags/legacy/index.xml" rel="self" type="application/rss+xml"/><item><title>Staré v0.2.0 — prototyp před v3</title><link>https://hyfae.network/cs/changelog/v0-2-0/</link><pubDate>Sat, 28 Feb 2026 00:00:00 +0000</pubDate><guid>https://hyfae.network/cs/changelog/v0-2-0/</guid><description>Historický testovací snímek před v3; nepopisuje aktuálního klienta.</description></item><item><title>Staré v0.1.0 — prototyp před v3</title><link>https://hyfae.network/cs/changelog/v0-1-0/</link><pubDate>Fri, 27 Feb 2026 00:00:00 +0000</pubDate><guid>https://hyfae.network/cs/changelog/v0-1-0/</guid><description>Historický snímek před v3; nepopisuje aktuálního klienta.</description></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Legacy on Hyfae</title>
+    <link>http://localhost:1316/cs/tags/legacy/</link>
+    <description>Recent content in Legacy on Hyfae</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>cs-CZ</language>
+    <copyright>© 2026 </copyright>
+    <lastBuildDate>Sat, 28 Feb 2026 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:1316/cs/tags/legacy/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>Staré v0.2.0 — prototyp před v3</title>
+      <link>http://localhost:1316/cs/changelog/v0-2-0/</link>
+      <pubDate>Sat, 28 Feb 2026 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1316/cs/changelog/v0-2-0/</guid>
+      <description>Historický testovací snímek před v3; nepopisuje aktuálního klienta.</description>
+      
+    </item>
+    
+    <item>
+      <title>Staré v0.1.0 — prototyp před v3</title>
+      <link>http://localhost:1316/cs/changelog/v0-1-0/</link>
+      <pubDate>Fri, 27 Feb 2026 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1316/cs/changelog/v0-1-0/</guid>
+      <description>Historický snímek před v3; nepopisuje aktuálního klienta.</description>
+      
+    </item>
+    
+  </channel>
+</rss>

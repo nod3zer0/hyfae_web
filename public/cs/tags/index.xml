@@ -1,1 +1,53 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Tags on Hyfae</title><link>https://hyfae.network/cs/tags/</link><description>Recent content in Tags on Hyfae</description><generator>Hugo -- gohugo.io</generator><language>cs-CZ</language><copyright>© 2026</copyright><lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://hyfae.network/cs/tags/index.xml" rel="self" type="application/rss+xml"/><item><title>Architecture</title><link>https://hyfae.network/cs/tags/architecture/</link><pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate><guid>https://hyfae.network/cs/tags/architecture/</guid><description/></item><item><title>Project-Status</title><link>https://hyfae.network/cs/tags/project-status/</link><pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate><guid>https://hyfae.network/cs/tags/project-status/</guid><description/></item><item><title>Legacy</title><link>https://hyfae.network/cs/tags/legacy/</link><pubDate>Sat, 28 Feb 2026 00:00:00 +0000</pubDate><guid>https://hyfae.network/cs/tags/legacy/</guid><description/></item><item><title>Release</title><link>https://hyfae.network/cs/tags/release/</link><pubDate>Sat, 28 Feb 2026 00:00:00 +0000</pubDate><guid>https://hyfae.network/cs/tags/release/</guid><description/></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Tags on Hyfae</title>
+    <link>http://localhost:1316/cs/tags/</link>
+    <description>Recent content in Tags on Hyfae</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>cs-CZ</language>
+    <copyright>© 2026 </copyright>
+    <lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:1316/cs/tags/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>Architecture</title>
+      <link>http://localhost:1316/cs/tags/architecture/</link>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1316/cs/tags/architecture/</guid>
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Project-Status</title>
+      <link>http://localhost:1316/cs/tags/project-status/</link>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1316/cs/tags/project-status/</guid>
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Legacy</title>
+      <link>http://localhost:1316/cs/tags/legacy/</link>
+      <pubDate>Sat, 28 Feb 2026 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1316/cs/tags/legacy/</guid>
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Release</title>
+      <link>http://localhost:1316/cs/tags/release/</link>
+      <pubDate>Sat, 28 Feb 2026 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1316/cs/tags/release/</guid>
+      <description></description>
+      
+    </item>
+    
+  </channel>
+</rss>
