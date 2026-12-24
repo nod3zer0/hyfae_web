@@ -2,19 +2,19 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Architecture on Hyfae</title>
-    <link>http://localhost:1316/cs/tags/architecture/</link>
+    <link>http://localhost:1317/cs/tags/architecture/</link>
     <description>Recent content in Architecture on Hyfae</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>cs-CZ</language>
     <copyright>© 2026 </copyright>
-    <lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:1316/cs/tags/architecture/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:1317/cs/tags/architecture/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
       <title>Co Hyfae je — a co není</title>
-      <link>http://localhost:1316/cs/blog/hello-world/</link>
+      <link>http://localhost:1317/cs/blog/hello-world/</link>
       <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:1316/cs/blog/hello-world/</guid>
+      <guid>http://localhost:1317/cs/blog/hello-world/</guid>
       <description>Stručná zpráva o stavu vycházející z aktuální implementace a jejích zdokumentovaných omezení.</description>
       
     </item>

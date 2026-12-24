@@ -2,29 +2,29 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Legacy on Hyfae</title>
-    <link>http://localhost:1316/tags/legacy/</link>
+    <link>http://localhost:1317/tags/legacy/</link>
     <description>Recent content in Legacy on Hyfae</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-US</language>
     <copyright>© 2026 </copyright>
-    <lastBuildDate>Sat, 28 Feb 2026 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:1316/tags/legacy/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sat, 28 Feb 2026 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:1317/tags/legacy/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
       <title>Legacy v0.2.0 — pre-v3 prototype</title>
-      <link>http://localhost:1316/changelog/v0-2-0/</link>
+      <link>http://localhost:1317/changelog/v0-2-0/</link>
       <pubDate>Sat, 28 Feb 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:1316/changelog/v0-2-0/</guid>
+      <guid>http://localhost:1317/changelog/v0-2-0/</guid>
       <description>Historical pre-v3 testing snapshot; not a description of the current client.</description>
       
     </item>
     
     <item>
       <title>Legacy v0.1.0 — pre-v3 prototype</title>
-      <link>http://localhost:1316/changelog/v0-1-0/</link>
+      <link>http://localhost:1317/changelog/v0-1-0/</link>
       <pubDate>Fri, 27 Feb 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:1316/changelog/v0-1-0/</guid>
+      <guid>http://localhost:1317/changelog/v0-1-0/</guid>
       <description>Historical pre-v3 snapshot; not a description of the current client.</description>
       
     </item>

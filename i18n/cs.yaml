@@ -62,15 +62,6 @@ compare:
   media_label: "Média"
   media_common: "CDN platformy, mediální host, proxy nebo Blossom server."
   media_hyfae: "Nejprve ověřené místní bajty, potom WebRTC mezi uživateli a nakonec HTTP/Blossom."
-  note_title: "Kde Hyfae výhodu nemá"
-  note_body: >-
-    Amethyst, Coracle a Snort již nabízejí užitečné kombinace štítků, filtrování
-    podle sociálního grafu, vlastních feedů a vyzrálého zasílání zpráv. Specifickým
-    výzkumným přínosem Hyfae je <strong>kombinace</strong> subjektivní důvěry vázané
-    na témata, odděleného hodnocení Kvality a Souhlasu a sdílení mediálních zdrojů
-    mezi uživateli. Kompatibilita vláken NIP-10 a soukromých zpráv NIP-17 je slabší
-    než u zavedených klientů. Jde o prototyp, ne o všeobecně lepší náhradu.
-  link: "Zkontrolovat kompatibilitu protokolů"
 
 how:
   eyebrow: "Jak to funguje"

@@ -61,15 +61,6 @@ compare:
   media_label: "Media"
   media_common: "A platform CDN, media host, proxy, or Blossom server."
   media_hyfae: "Local verified bytes first, peer WebRTC second, HTTP/Blossom fallback third."
-  note_title: "Where Hyfae does not have the advantage"
-  note_body: >-
-    Amethyst, Coracle, and Snort already offer useful combinations of labels,
-    social-graph filtering, custom feeds, and mature messaging. Hyfae’s specific
-    research contribution is the <strong>combination</strong> of topic-scoped subjective
-    trust, separate Quality/Agreement ratings, and peer media resource sharing.
-    Its NIP-10 thread and NIP-17 direct-message interoperability is weaker than
-    established clients. It is a prototype, not a blanket upgrade.
-  link: "Check protocol compatibility"
 
 how:
   eyebrow: "How it works"

@@ -3,230 +3,230 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
 
   <url>
-    <loc>http://localhost:1316/docs/getting-started/</loc>
+    <loc>http://localhost:1317/docs/getting-started/</loc>
     <xhtml:link
       rel="alternate"
       hreflang="cs-CZ"
-      href="http://localhost:1316/cs/docs/getting-started/"
+      href="http://localhost:1317/cs/docs/getting-started/"
     />
     <xhtml:link
       rel="alternate"
       hreflang="en-US"
-      href="http://localhost:1316/docs/getting-started/"
+      href="http://localhost:1317/docs/getting-started/"
     />
   </url>
   <url>
-    <loc>http://localhost:1316/docs/discovery/</loc>
+    <loc>http://localhost:1317/docs/discovery/</loc>
     <xhtml:link
       rel="alternate"
       hreflang="cs-CZ"
-      href="http://localhost:1316/cs/docs/discovery/"
+      href="http://localhost:1317/cs/docs/discovery/"
     />
     <xhtml:link
       rel="alternate"
       hreflang="en-US"
-      href="http://localhost:1316/docs/discovery/"
+      href="http://localhost:1317/docs/discovery/"
     />
   </url>
   <url>
-    <loc>http://localhost:1316/docs/trust/</loc>
+    <loc>http://localhost:1317/docs/trust/</loc>
     <xhtml:link
       rel="alternate"
       hreflang="cs-CZ"
-      href="http://localhost:1316/cs/docs/trust/"
+      href="http://localhost:1317/cs/docs/trust/"
     />
     <xhtml:link
       rel="alternate"
       hreflang="en-US"
-      href="http://localhost:1316/docs/trust/"
+      href="http://localhost:1317/docs/trust/"
     />
   </url>
   <url>
-    <loc>http://localhost:1316/docs/moderation/</loc>
+    <loc>http://localhost:1317/docs/moderation/</loc>
     <xhtml:link
       rel="alternate"
       hreflang="cs-CZ"
-      href="http://localhost:1316/cs/docs/moderation/"
+      href="http://localhost:1317/cs/docs/moderation/"
     />
     <xhtml:link
       rel="alternate"
       hreflang="en-US"
-      href="http://localhost:1316/docs/moderation/"
+      href="http://localhost:1317/docs/moderation/"
     />
   </url>
   <url>
-    <loc>http://localhost:1316/docs/architecture/</loc>
+    <loc>http://localhost:1317/docs/architecture/</loc>
     <xhtml:link
       rel="alternate"
       hreflang="cs-CZ"
-      href="http://localhost:1316/cs/docs/architecture/"
+      href="http://localhost:1317/cs/docs/architecture/"
     />
     <xhtml:link
       rel="alternate"
       hreflang="en-US"
-      href="http://localhost:1316/docs/architecture/"
+      href="http://localhost:1317/docs/architecture/"
     />
   </url>
   <url>
-    <loc>http://localhost:1316/docs/resilience/</loc>
+    <loc>http://localhost:1317/docs/resilience/</loc>
     <xhtml:link
       rel="alternate"
       hreflang="cs-CZ"
-      href="http://localhost:1316/cs/docs/resilience/"
+      href="http://localhost:1317/cs/docs/resilience/"
     />
     <xhtml:link
       rel="alternate"
       hreflang="en-US"
-      href="http://localhost:1316/docs/resilience/"
+      href="http://localhost:1317/docs/resilience/"
     />
   </url>
   <url>
-    <loc>http://localhost:1316/docs/identity/</loc>
+    <loc>http://localhost:1317/docs/identity/</loc>
     <xhtml:link
       rel="alternate"
       hreflang="cs-CZ"
-      href="http://localhost:1316/cs/docs/identity/"
+      href="http://localhost:1317/cs/docs/identity/"
     />
     <xhtml:link
       rel="alternate"
       hreflang="en-US"
-      href="http://localhost:1316/docs/identity/"
+      href="http://localhost:1317/docs/identity/"
     />
   </url>
   <url>
-    <loc>http://localhost:1316/docs/interoperability/</loc>
+    <loc>http://localhost:1317/docs/interoperability/</loc>
     <xhtml:link
       rel="alternate"
       hreflang="cs-CZ"
-      href="http://localhost:1316/cs/docs/interoperability/"
+      href="http://localhost:1317/cs/docs/interoperability/"
     />
     <xhtml:link
       rel="alternate"
       hreflang="en-US"
-      href="http://localhost:1316/docs/interoperability/"
+      href="http://localhost:1317/docs/interoperability/"
     />
   </url>
   <url>
-    <loc>http://localhost:1316/docs/limitations/</loc>
+    <loc>http://localhost:1317/docs/limitations/</loc>
     <xhtml:link
       rel="alternate"
       hreflang="cs-CZ"
-      href="http://localhost:1316/cs/docs/limitations/"
+      href="http://localhost:1317/cs/docs/limitations/"
     />
     <xhtml:link
       rel="alternate"
       hreflang="en-US"
-      href="http://localhost:1316/docs/limitations/"
+      href="http://localhost:1317/docs/limitations/"
     />
   </url>
   <url>
-    <loc>http://localhost:1316/blog/</loc>
+    <loc>http://localhost:1317/blog/</loc>
     <lastmod>2026-12-20T00:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="cs-CZ"
-      href="http://localhost:1316/cs/blog/"
+      href="http://localhost:1317/cs/blog/"
     />
     <xhtml:link
       rel="alternate"
       hreflang="en-US"
-      href="http://localhost:1316/blog/"
+      href="http://localhost:1317/blog/"
     />
   </url>
   <url>
-    <loc>http://localhost:1316/</loc>
+    <loc>http://localhost:1317/</loc>
     <lastmod>2026-12-20T00:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="cs-CZ"
-      href="http://localhost:1316/cs/"
+      href="http://localhost:1317/cs/"
     />
     <xhtml:link
       rel="alternate"
       hreflang="en-US"
-      href="http://localhost:1316/"
+      href="http://localhost:1317/"
     />
   </url>
   <url>
-    <loc>http://localhost:1316/blog/hello-world/</loc>
+    <loc>http://localhost:1317/blog/hello-world/</loc>
     <lastmod>2026-12-20T00:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="cs-CZ"
-      href="http://localhost:1316/cs/blog/hello-world/"
+      href="http://localhost:1317/cs/blog/hello-world/"
     />
     <xhtml:link
       rel="alternate"
       hreflang="en-US"
-      href="http://localhost:1316/blog/hello-world/"
+      href="http://localhost:1317/blog/hello-world/"
     />
   </url>
   <url>
-    <loc>http://localhost:1316/changelog/</loc>
+    <loc>http://localhost:1317/changelog/</loc>
     <lastmod>2026-02-28T00:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="cs-CZ"
-      href="http://localhost:1316/cs/changelog/"
+      href="http://localhost:1317/cs/changelog/"
     />
     <xhtml:link
       rel="alternate"
       hreflang="en-US"
-      href="http://localhost:1316/changelog/"
+      href="http://localhost:1317/changelog/"
     />
   </url>
   <url>
-    <loc>http://localhost:1316/changelog/v0-2-0/</loc>
+    <loc>http://localhost:1317/changelog/v0-2-0/</loc>
     <lastmod>2026-02-28T00:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="cs-CZ"
-      href="http://localhost:1316/cs/changelog/v0-2-0/"
+      href="http://localhost:1317/cs/changelog/v0-2-0/"
     />
     <xhtml:link
       rel="alternate"
       hreflang="en-US"
-      href="http://localhost:1316/changelog/v0-2-0/"
+      href="http://localhost:1317/changelog/v0-2-0/"
     />
   </url>
   <url>
-    <loc>http://localhost:1316/changelog/v0-1-0/</loc>
+    <loc>http://localhost:1317/changelog/v0-1-0/</loc>
     <lastmod>2026-02-27T00:00:00+00:00</lastmod>
     <xhtml:link
       rel="alternate"
       hreflang="cs-CZ"
-      href="http://localhost:1316/cs/changelog/v0-1-0/"
+      href="http://localhost:1317/cs/changelog/v0-1-0/"
     />
     <xhtml:link
       rel="alternate"
       hreflang="en-US"
-      href="http://localhost:1316/changelog/v0-1-0/"
+      href="http://localhost:1317/changelog/v0-1-0/"
     />
   </url>
   <url>
-    <loc>http://localhost:1316/roadmap/</loc>
+    <loc>http://localhost:1317/roadmap/</loc>
     <xhtml:link
       rel="alternate"
       hreflang="cs-CZ"
-      href="http://localhost:1316/cs/roadmap/"
+      href="http://localhost:1317/cs/roadmap/"
     />
     <xhtml:link
       rel="alternate"
       hreflang="en-US"
-      href="http://localhost:1316/roadmap/"
+      href="http://localhost:1317/roadmap/"
     />
   </url>
   <url>
-    <loc>http://localhost:1316/docs/</loc>
+    <loc>http://localhost:1317/docs/</loc>
     <xhtml:link
       rel="alternate"
       hreflang="cs-CZ"
-      href="http://localhost:1316/cs/docs/"
+      href="http://localhost:1317/cs/docs/"
     />
     <xhtml:link
       rel="alternate"
       hreflang="en-US"
-      href="http://localhost:1316/docs/"
+      href="http://localhost:1317/docs/"
     />
   </url>
 </urlset>

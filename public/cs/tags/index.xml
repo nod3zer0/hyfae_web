@@ -2,49 +2,49 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Tags on Hyfae</title>
-    <link>http://localhost:1316/cs/tags/</link>
+    <link>http://localhost:1317/cs/tags/</link>
     <description>Recent content in Tags on Hyfae</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>cs-CZ</language>
     <copyright>© 2026 </copyright>
-    <lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:1316/cs/tags/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:1317/cs/tags/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
       <title>Architecture</title>
-      <link>http://localhost:1316/cs/tags/architecture/</link>
+      <link>http://localhost:1317/cs/tags/architecture/</link>
       <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:1316/cs/tags/architecture/</guid>
+      <guid>http://localhost:1317/cs/tags/architecture/</guid>
       <description></description>
       
     </item>
     
     <item>
       <title>Project-Status</title>
-      <link>http://localhost:1316/cs/tags/project-status/</link>
+      <link>http://localhost:1317/cs/tags/project-status/</link>
       <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:1316/cs/tags/project-status/</guid>
+      <guid>http://localhost:1317/cs/tags/project-status/</guid>
       <description></description>
       
     </item>
     
     <item>
       <title>Legacy</title>
-      <link>http://localhost:1316/cs/tags/legacy/</link>
+      <link>http://localhost:1317/cs/tags/legacy/</link>
       <pubDate>Sat, 28 Feb 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:1316/cs/tags/legacy/</guid>
+      <guid>http://localhost:1317/cs/tags/legacy/</guid>
       <description></description>
       
     </item>
     
     <item>
       <title>Release</title>
-      <link>http://localhost:1316/cs/tags/release/</link>
+      <link>http://localhost:1317/cs/tags/release/</link>
       <pubDate>Sat, 28 Feb 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:1316/cs/tags/release/</guid>
+      <guid>http://localhost:1317/cs/tags/release/</guid>
       <description></description>
       
     </item>

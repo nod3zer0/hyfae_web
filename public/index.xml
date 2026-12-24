@@ -2,129 +2,129 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Hyfae — topic-based feeds with moderation you control on Hyfae</title>
-    <link>http://localhost:1316/</link>
+    <link>http://localhost:1317/</link>
     <description>Recent content in Hyfae — topic-based feeds with moderation you control on Hyfae</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-US</language>
     <copyright>© 2026 </copyright>
-    <lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:1316/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:1317/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
       <title>Getting started</title>
-      <link>http://localhost:1316/docs/getting-started/</link>
+      <link>http://localhost:1317/docs/getting-started/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:1316/docs/getting-started/</guid>
+      <guid>http://localhost:1317/docs/getting-started/</guid>
       <description>&lt;p&gt;Hyfae is an experimental Nostr client. The safest way to inspect it is the&#xA;deterministic local demo; a regular account connects to configured Nostr relays.&lt;/p&gt;&#xA;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Try the demo&#xA;    &lt;div id=&#34;try-the-demo&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#try-the-demo&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h2&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://app.hyfae.network/&#34;  target=&#34;_blank&#34; rel=&#34;noreferrer&#34;&gt;Open the browser client&lt;/a&gt;.&lt;/li&gt;&#xA;&lt;li&gt;At the account gate, choose &lt;strong&gt;Try the demo&lt;/strong&gt;.&lt;/li&gt;&#xA;&lt;li&gt;Browse the seeded tags, posts, ratings, moderation states, media, and notifications.&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;p&gt;The demo uses a separate deterministic account and an in-memory fake network.&#xA;Bootstrap relays are disabled. Resetting or deleting its account slot does not affect&#xA;another account.&lt;/p&gt;</description>
       
     </item>
     
     <item>
       <title>Feeds, tags &amp; search</title>
-      <link>http://localhost:1316/docs/discovery/</link>
+      <link>http://localhost:1317/docs/discovery/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:1316/docs/discovery/</guid>
+      <guid>http://localhost:1317/docs/discovery/</guid>
       <description>&lt;h2 class=&#34;relative group&#34;&gt;Tags are topic communities&#xA;    &lt;div id=&#34;tags-are-topic-communities&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#tags-are-topic-communities&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h2&gt;&#xA;&lt;p&gt;Every Hyfae post requires at least one tag. Tags are flat and global: there is no tag&#xA;owner, hierarchy, or centrally assigned canonical spelling. They provide the topic&#xA;scope used by discovery and trust evidence.&lt;/p&gt;&#xA;&lt;p&gt;Accepted &lt;strong&gt;alias declarations&lt;/strong&gt; let a reader group equivalent spellings locally. This&#xA;does not rewrite signed events or force the same grouping on anyone else.&lt;/p&gt;</description>
       
     </item>
     
     <item>
       <title>Ratings &amp; per-tag trust</title>
-      <link>http://localhost:1316/docs/trust/</link>
+      <link>http://localhost:1317/docs/trust/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:1316/docs/trust/</guid>
+      <guid>http://localhost:1317/docs/trust/</guid>
       <description>&lt;p&gt;Hyfae&amp;rsquo;s central experiment is a &lt;strong&gt;topic-scoped Web of Trust&lt;/strong&gt;. It asks whether local&#xA;trust evidence can help a reader order and moderate a feed without a platform-wide&#xA;reputation service. This is a research hypothesis, not proof that the model improves&#xA;human judgment.&lt;/p&gt;&#xA;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Two independent rating axes&#xA;    &lt;div id=&#34;two-independent-rating-axes&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#two-independent-rating-axes&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h2&gt;&#xA;&lt;p&gt;A rating records two separate judgments about a post:&lt;/p&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;Axis&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;Question&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;How Hyfae uses it&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;&lt;strong&gt;Agreement&lt;/strong&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Do I agree with this claim or position?&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Displays a real stated position. It is not propagated or blended into a synthetic personal stance.&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;&lt;strong&gt;Quality&lt;/strong&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Is this content well-made, independently of whether I agree?&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Contributes positive or negative evidence about the author in the relevant topic.&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;This separation lets someone mark a careful argument as high quality while disagreeing&#xA;with it. Neither axis establishes objective truth.&lt;/p&gt;</description>
       
     </item>
     
     <item>
       <title>Viewer-local moderation</title>
-      <link>http://localhost:1316/docs/moderation/</link>
+      <link>http://localhost:1317/docs/moderation/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:1316/docs/moderation/</guid>
+      <guid>http://localhost:1317/docs/moderation/</guid>
       <description>&lt;p&gt;Hyfae has no platform-appointed moderator role. Users publish signed moderation&#xA;evidence; each reader&amp;rsquo;s client decides which effects that evidence supports locally.&#xA;A relay operator can still choose what their own relay stores or serves.&lt;/p&gt;&#xA;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Flags and votes are proposals&#xA;    &lt;div id=&#34;flags-and-votes-are-proposals&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#flags-and-votes-are-proposals&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h2&gt;&#xA;&lt;p&gt;A &lt;strong&gt;flag&lt;/strong&gt; or &lt;strong&gt;label&lt;/strong&gt; is a signed proposal about content, a person, media, or another&#xA;supported object. A &lt;strong&gt;vote&lt;/strong&gt; supports or dissents from a flag. These are moderation&#xA;signals, not the same thing as a post&amp;rsquo;s Quality or Agreement rating.&lt;/p&gt;</description>
       
     </item>
     
     <item>
       <title>Architecture</title>
-      <link>http://localhost:1316/docs/architecture/</link>
+      <link>http://localhost:1317/docs/architecture/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:1316/docs/architecture/</guid>
+      <guid>http://localhost:1317/docs/architecture/</guid>
       <description>&lt;p&gt;Hyfae is a client-side application with two main code layers: a Flutter interface and&#xA;a shared Go engine. It does not require a Hyfae-operated application server.&lt;/p&gt;&#xA;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;System shape&#xA;    &lt;div id=&#34;system-shape&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#system-shape&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h2&gt;&#xA;&lt;div class=&#34;highlight-wrapper&#34;&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Flutter screens and Riverpod providers&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                │ JSON requests / async events&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;        native C FFI or browser worker&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                ▼&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Go engine: scheduler + registered modules&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;        │                    │&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;per-account SQLite       relay / media planes&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                             │&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;              Nostr relays · WebRTC peers · HTTP/Blossom&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&#xA;&lt;p&gt;Native builds link the Go engine through a C ABI. Browser builds compile it to&#xA;WebAssembly and use a worker/JavaScript bridge. The interface and engine exchange JSON&#xA;messages; there is &lt;strong&gt;no HTTP server between them&lt;/strong&gt;.&lt;/p&gt;</description>
       
     </item>
     
     <item>
       <title>Relays, backfill &amp; media</title>
-      <link>http://localhost:1316/docs/resilience/</link>
+      <link>http://localhost:1317/docs/resilience/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:1316/docs/resilience/</guid>
+      <guid>http://localhost:1317/docs/resilience/</guid>
       <description>&lt;p&gt;Hyfae is relay-based, not a pure peer-to-peer event network. Relays carry every signed&#xA;event; direct peer connections are used for media bytes.&lt;/p&gt;&#xA;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Relay convergence&#xA;    &lt;div id=&#34;relay-convergence&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#relay-convergence&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h2&gt;&#xA;&lt;p&gt;The network plane maintains relay health and coverage, then converges on useful relay&#xA;sets from social and topic evidence. A manually &lt;strong&gt;pinned relay&lt;/strong&gt; remains in the target&#xA;set. This is ongoing selection, not a one-time relay-list choice.&lt;/p&gt;</description>
       
     </item>
     
     <item>
       <title>Identity &amp; local data</title>
-      <link>http://localhost:1316/docs/identity/</link>
+      <link>http://localhost:1317/docs/identity/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:1316/docs/identity/</guid>
+      <guid>http://localhost:1317/docs/identity/</guid>
       <description>&lt;p&gt;A Hyfae social identity is a Nostr secp256k1 keypair. There is no Hyfae account server&#xA;and no support agent who can reset your credentials.&lt;/p&gt;&#xA;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Create, restore, or import&#xA;    &lt;div id=&#34;create-restore-or-import&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#create-restore-or-import&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h2&gt;&#xA;&lt;p&gt;The account gate supports:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;creating an identity protected by a local passphrase;&lt;/li&gt;&#xA;&lt;li&gt;restoring a &lt;strong&gt;NIP-06 recovery phrase&lt;/strong&gt;;&lt;/li&gt;&#xA;&lt;li&gt;importing a &lt;strong&gt;NIP-49 encrypted key backup&lt;/strong&gt;;&lt;/li&gt;&#xA;&lt;li&gt;using a compatible &lt;strong&gt;NIP-07 browser extension signer&lt;/strong&gt;.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Keep recovery material private and available. Restoring a key restores the identity,&#xA;not every item of local content or every sent-message record.&lt;/p&gt;</description>
       
     </item>
     
     <item>
       <title>Nostr interoperability</title>
-      <link>http://localhost:1316/docs/interoperability/</link>
+      <link>http://localhost:1317/docs/interoperability/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:1316/docs/interoperability/</guid>
+      <guid>http://localhost:1317/docs/interoperability/</guid>
       <description>&lt;p&gt;Using Nostr keys and relays does not automatically make two clients fully compatible.&#xA;Each client must understand the same event kinds and thread, message, and moderation&#xA;semantics.&lt;/p&gt;&#xA;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Reused protocols and event formats&#xA;    &lt;div id=&#34;reused-protocols-and-event-formats&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#reused-protocols-and-event-formats&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h2&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;Area&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;Current behavior&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Identity&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;NIP-06 recovery phrase, NIP-49 encrypted key backup, and browser NIP-07 signing&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Posts&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Signed kind-1 microblog notes with at least one Hyfae topic tag&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Comments&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;NIP-22 kind-1111 comment threads&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Follows&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Public NIP-02 kind-3 follow lists&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Calendar&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;NIP-52 time-based events and RSVPs&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Event transport&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Ordinary Nostr relays, discovery/coordination, and relay-based backfill&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Media fallback&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;HTTP/Blossom; relay-signaled WebRTC is the peer path&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Direct-message encryption&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;NIP-44/59 sealing around a Hyfae-specific rumor, not full NIP-17&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;Hyfae also uses custom draft protocols for trust, backfill, WebRTC signaling,&#xA;multidevice coordination, circles, and curated moderation. The&#xA;&lt;a href=&#34;https://github.com/nod3zer0/hyfae_v2/blob/main/docs/nips/README.md&#34;  target=&#34;_blank&#34; rel=&#34;noreferrer&#34;&gt;custom protocol index&lt;/a&gt;&#xA;separates active kinds from retired assignments.&lt;/p&gt;</description>
       
     </item>
     
     <item>
       <title>Limitations</title>
-      <link>http://localhost:1316/docs/limitations/</link>
+      <link>http://localhost:1317/docs/limitations/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:1316/docs/limitations/</guid>
+      <guid>http://localhost:1317/docs/limitations/</guid>
       <description>&lt;p&gt;Hyfae is a research prototype. These boundaries should be visible before a tester or&#xA;reviewer has to discover them by accident.&lt;/p&gt;&#xA;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Product scope&#xA;    &lt;div id=&#34;product-scope&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#product-scope&#34; aria-label=&#34;Anchor&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h2&gt;&#xA;&lt;p&gt;The collaborative wiki/fact-check escalation system, market/bazaar surfaces,&#xA;Friendship protocol, and native Yggdrasil/libp2p/Bitswap transport are retired. Local&#xA;content addressing and WebRTC media transfer do not reintroduce those designs.&lt;/p&gt;&#xA;&lt;p&gt;Hyfae does not establish objective truth, global reputation, production-ready&#xA;moderation, or proven resistance to disinformation. It is not a finished replacement&#xA;for established Nostr clients.&lt;/p&gt;</description>
       
     </item>
     
     <item>
       <title>What Hyfae is—and what it is not</title>
-      <link>http://localhost:1316/blog/hello-world/</link>
+      <link>http://localhost:1317/blog/hello-world/</link>
       <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:1316/blog/hello-world/</guid>
+      <guid>http://localhost:1317/blog/hello-world/</guid>
       <description>A concise status update grounded in the current implementation and its documented limits.</description>
       
     </item>
     
     <item>
       <title>Legacy v0.2.0 — pre-v3 prototype</title>
-      <link>http://localhost:1316/changelog/v0-2-0/</link>
+      <link>http://localhost:1317/changelog/v0-2-0/</link>
       <pubDate>Sat, 28 Feb 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:1316/changelog/v0-2-0/</guid>
+      <guid>http://localhost:1317/changelog/v0-2-0/</guid>
       <description>Historical pre-v3 testing snapshot; not a description of the current client.</description>
       
     </item>
     
     <item>
       <title>Legacy v0.1.0 — pre-v3 prototype</title>
-      <link>http://localhost:1316/changelog/v0-1-0/</link>
+      <link>http://localhost:1317/changelog/v0-1-0/</link>
       <pubDate>Fri, 27 Feb 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:1316/changelog/v0-1-0/</guid>
+      <guid>http://localhost:1317/changelog/v0-1-0/</guid>
       <description>Historical pre-v3 snapshot; not a description of the current client.</description>
       
     </item>

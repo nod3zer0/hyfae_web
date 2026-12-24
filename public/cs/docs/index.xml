@@ -2,99 +2,99 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Dokumentace on Hyfae</title>
-    <link>http://localhost:1316/cs/docs/</link>
+    <link>http://localhost:1317/cs/docs/</link>
     <description>Recent content in Dokumentace on Hyfae</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>cs-CZ</language>
     <copyright>© 2026 </copyright>
-    <atom:link href="http://localhost:1316/cs/docs/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="http://localhost:1317/cs/docs/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
       <title>Začínáme</title>
-      <link>http://localhost:1316/cs/docs/getting-started/</link>
+      <link>http://localhost:1317/cs/docs/getting-started/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:1316/cs/docs/getting-started/</guid>
+      <guid>http://localhost:1317/cs/docs/getting-started/</guid>
       <description>&lt;p&gt;Hyfae je experimentální Nostr klient. Nejbezpečnější způsob, jak si jej prohlédnout,&#xA;je deterministické místní demo; běžný účet se připojuje k nastaveným Nostr relé.&lt;/p&gt;&#xA;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Vyzkoušet demo&#xA;    &lt;div id=&#34;vyzkoušet-demo&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#vyzkou%c5%a1et-demo&#34; aria-label=&#34;Kotva&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h2&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://app.hyfae.network/&#34;  target=&#34;_blank&#34; rel=&#34;noreferrer&#34;&gt;Otevřete webového klienta&lt;/a&gt;.&lt;/li&gt;&#xA;&lt;li&gt;Na obrazovce výběru účtu zvolte &lt;strong&gt;Vyzkoušet demo&lt;/strong&gt;.&lt;/li&gt;&#xA;&lt;li&gt;Procházejte ukázkové štítky, příspěvky, hodnocení, stavy moderace, média a oznámení.&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;p&gt;Demo používá samostatný deterministický účet a simulovanou síť v paměti. Startovací&#xA;relé jsou vypnutá. Obnovení nebo smazání pozice demo účtu neovlivní jiný účet.&lt;/p&gt;</description>
       
     </item>
     
     <item>
       <title>Feedy, štítky a hledání</title>
-      <link>http://localhost:1316/cs/docs/discovery/</link>
+      <link>http://localhost:1317/cs/docs/discovery/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:1316/cs/docs/discovery/</guid>
+      <guid>http://localhost:1317/cs/docs/discovery/</guid>
       <description>&lt;h2 class=&#34;relative group&#34;&gt;Štítky jsou tematické komunity&#xA;    &lt;div id=&#34;štítky-jsou-tematické-komunity&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#%c5%a1t%c3%adtky-jsou-tematick%c3%a9-komunity&#34; aria-label=&#34;Kotva&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h2&gt;&#xA;&lt;p&gt;Každý příspěvek Hyfae vyžaduje alespoň jeden štítek. Štítky jsou ploché a globální:&#xA;nemají vlastníka, hierarchii ani centrálně přiřazený kanonický pravopis. Poskytují&#xA;tematický rámec pro objevování a důkazy důvěry.&lt;/p&gt;&#xA;&lt;p&gt;Přijaté &lt;strong&gt;deklarace aliasů&lt;/strong&gt; umožňují čtenáři místně sdružit ekvivalentní pravopisy.&#xA;Nepřepisují podepsané události ani stejné sdružení nevnucují nikomu jinému.&lt;/p&gt;&#xA;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Plochy feedů&#xA;    &lt;div id=&#34;plochy-feedů&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#plochy-feed%c5%af&#34; aria-label=&#34;Kotva&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h2&gt;&#xA;&lt;p&gt;Klient nabízí feedy Domů, Přátelé, Objevovat a Odběry a také Uložené příspěvky.&#xA;Výchozí skládání feedu používá vstupy ovlivněné důvěrou, &lt;strong&gt;signály aktivity (traction)&lt;/strong&gt;&#xA;a místní stav čtení nebo zobrazení. Přečtené příspěvky se mohou znovu objevit.&lt;/p&gt;</description>
       
     </item>
     
     <item>
       <title>Hodnocení a důvěra podle štítků</title>
-      <link>http://localhost:1316/cs/docs/trust/</link>
+      <link>http://localhost:1317/cs/docs/trust/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:1316/cs/docs/trust/</guid>
+      <guid>http://localhost:1317/cs/docs/trust/</guid>
       <description>&lt;p&gt;Ústředním experimentem Hyfae je &lt;strong&gt;síť důvěry (Web of Trust) vázaná na témata&lt;/strong&gt;. Zkoumá,&#xA;zda místní důkazy důvěry mohou čtenáři pomoci řadit a moderovat feed bez celoplošné&#xA;reputační služby. Jde o výzkumnou hypotézu, ne důkaz, že model zlepšuje úsudek lidí.&lt;/p&gt;&#xA;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Dvě nezávislé osy hodnocení&#xA;    &lt;div id=&#34;dvě-nezávislé-osy-hodnocení&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#dv%c4%9b-nez%c3%a1visl%c3%a9-osy-hodnocen%c3%ad&#34; aria-label=&#34;Kotva&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h2&gt;&#xA;&lt;p&gt;Hodnocení zaznamenává dva oddělené úsudky o příspěvku:&lt;/p&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;Osa&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;Otázka&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;Jak ji Hyfae používá&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;&lt;strong&gt;Souhlas&lt;/strong&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Souhlasím s tímto tvrzením nebo postojem?&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Zobrazuje skutečný vyjádřený postoj. Nešíří se ani se neslučuje do vytvořeného osobního stanoviska.&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;&lt;strong&gt;Kvalita&lt;/strong&gt;&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Je obsah dobře zpracovaný bez ohledu na to, zda s ním souhlasím?&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Vytváří pozitivní nebo negativní důkazy o autorovi v daném tématu.&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;Díky tomuto oddělení může někdo označit pečlivý argument jako kvalitní, přestože s ním&#xA;nesouhlasí. Ani jedna osa neurčuje objektivní pravdu.&lt;/p&gt;</description>
       
     </item>
     
     <item>
       <title>Moderace místní pro čtenáře</title>
-      <link>http://localhost:1316/cs/docs/moderation/</link>
+      <link>http://localhost:1317/cs/docs/moderation/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:1316/cs/docs/moderation/</guid>
+      <guid>http://localhost:1317/cs/docs/moderation/</guid>
       <description>&lt;p&gt;Hyfae nemá roli moderátora jmenovaného platformou. Uživatelé publikují podepsané důkazy&#xA;moderace; klient každého čtenáře rozhoduje, které místní účinky tyto důkazy podpoří.&#xA;Provozovatel relaye stále může rozhodovat, co jeho vlastní relay ukládá nebo poskytuje.&lt;/p&gt;&#xA;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Označení a hlasy jsou návrhy&#xA;    &lt;div id=&#34;označení-a-hlasy-jsou-návrhy&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#ozna%c4%8den%c3%ad-a-hlasy-jsou-n%c3%a1vrhy&#34; aria-label=&#34;Kotva&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h2&gt;&#xA;&lt;p&gt;&lt;strong&gt;Označení&lt;/strong&gt; je podepsaný návrh týkající se obsahu, osoby, média nebo jiného podporovaného&#xA;objektu. &lt;strong&gt;Hlas&lt;/strong&gt; označení podporuje nebo se od něj odlišuje. Jde o signály moderace,&#xA;nikoli o totéž jako hodnocení Kvality nebo Souhlasu příspěvku.&lt;/p&gt;</description>
       
     </item>
     
     <item>
       <title>Architektura</title>
-      <link>http://localhost:1316/cs/docs/architecture/</link>
+      <link>http://localhost:1317/cs/docs/architecture/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:1316/cs/docs/architecture/</guid>
+      <guid>http://localhost:1317/cs/docs/architecture/</guid>
       <description>&lt;p&gt;Hyfae je klientská aplikace se dvěma hlavními vrstvami kódu: rozhraním Flutter a sdíleným&#xA;Go enginem. Nevyžaduje aplikační server provozovaný Hyfae.&lt;/p&gt;&#xA;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Struktura systému&#xA;    &lt;div id=&#34;struktura-systému&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#struktura-syst%c3%a9mu&#34; aria-label=&#34;Kotva&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h2&gt;&#xA;&lt;div class=&#34;highlight-wrapper&#34;&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Obrazovky Flutter a poskytovatelé Riverpod&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                │ JSON požadavky / asynchronní události&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;        nativní C FFI nebo worker v prohlížeči&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                ▼&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Go engine: plánovač + registrované moduly&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;        │                    │&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;SQLite pro každý účet     roviny relé / médií&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                             │&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;               Nostr relé · WebRTC uzly · HTTP/Blossom&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&#xA;&lt;p&gt;Nativní sestavení propojují Go engine přes C ABI. Sestavení pro prohlížeč jej kompilují&#xA;do WebAssembly a používají worker/JavaScriptový most. Rozhraní a engine si vyměňují JSON&#xA;zprávy; &lt;strong&gt;neběží mezi nimi žádný HTTP server&lt;/strong&gt;.&lt;/p&gt;</description>
       
     </item>
     
     <item>
       <title>Relé, doplňování a média</title>
-      <link>http://localhost:1316/cs/docs/resilience/</link>
+      <link>http://localhost:1317/cs/docs/resilience/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:1316/cs/docs/resilience/</guid>
+      <guid>http://localhost:1317/cs/docs/resilience/</guid>
       <description>&lt;p&gt;Hyfae je založené na relé, ne na čistě uživatelské síti pro přenos událostí. Relé přenášejí&#xA;každou podepsanou událost; přímá spojení mezi uživateli se používají pro bajty médií.&lt;/p&gt;&#xA;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Konvergence relé&#xA;    &lt;div id=&#34;konvergence-relé&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#konvergence-rel%c3%a9&#34; aria-label=&#34;Kotva&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h2&gt;&#xA;&lt;p&gt;Síťová rovina udržuje informace o stavu a pokrytí relé a podle sociálních a tematických&#xA;důkazů směřuje k užitečným sadám relé. Ručně &lt;strong&gt;připnuté relé&lt;/strong&gt; zůstává v cílové sadě.&#xA;Jde o průběžný výběr, ne jednorázovou volbu seznamu relé.&lt;/p&gt;</description>
       
     </item>
     
     <item>
       <title>Identita a místní data</title>
-      <link>http://localhost:1316/cs/docs/identity/</link>
+      <link>http://localhost:1317/cs/docs/identity/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:1316/cs/docs/identity/</guid>
+      <guid>http://localhost:1317/cs/docs/identity/</guid>
       <description>&lt;p&gt;Sociální identita Hyfae je pár Nostr klíčů secp256k1. Neexistuje účetní server Hyfae ani&#xA;podpora, která by vaše přihlašovací údaje mohla resetovat.&lt;/p&gt;&#xA;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Vytvoření, obnovení nebo import&#xA;    &lt;div id=&#34;vytvoření-obnovení-nebo-import&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#vytvo%c5%99en%c3%ad-obnoven%c3%ad-nebo-import&#34; aria-label=&#34;Kotva&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h2&gt;&#xA;&lt;p&gt;Obrazovka výběru účtu podporuje:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;vytvoření identity chráněné místním heslem;&lt;/li&gt;&#xA;&lt;li&gt;obnovení &lt;strong&gt;obnovovací fráze NIP-06&lt;/strong&gt;;&lt;/li&gt;&#xA;&lt;li&gt;import &lt;strong&gt;šifrované zálohy klíče NIP-49&lt;/strong&gt;;&lt;/li&gt;&#xA;&lt;li&gt;použití kompatibilního &lt;strong&gt;rozšíření pro podepisování NIP-07 v prohlížeči&lt;/strong&gt;.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Uchovejte obnovovací materiál v soukromí a dostupně. Obnovení klíče obnoví identitu, ne&#xA;každou položku místního obsahu nebo každý záznam odeslané zprávy.&lt;/p&gt;</description>
       
     </item>
     
     <item>
       <title>Interoperabilita Nostr</title>
-      <link>http://localhost:1316/cs/docs/interoperability/</link>
+      <link>http://localhost:1317/cs/docs/interoperability/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:1316/cs/docs/interoperability/</guid>
+      <guid>http://localhost:1317/cs/docs/interoperability/</guid>
       <description>&lt;p&gt;Použití Nostr klíčů a relé automaticky nezajišťuje úplnou kompatibilitu dvou klientů.&#xA;Každý klient musí rozumět stejným druhům událostí a sémantice vláken, zpráv a moderace.&lt;/p&gt;&#xA;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Použité protokoly a formáty událostí&#xA;    &lt;div id=&#34;použité-protokoly-a-formáty-událostí&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#pou%c5%beit%c3%a9-protokoly-a-form%c3%a1ty-ud%c3%a1lost%c3%ad&#34; aria-label=&#34;Kotva&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h2&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;Oblast&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;Aktuální chování&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Identita&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Obnovovací fráze NIP-06, šifrovaná záloha klíče NIP-49 a podepisování NIP-07 v prohlížeči&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Příspěvky&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Podepsané mikroblogové poznámky kind-1 s alespoň jedním tematickým štítkem Hyfae&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Komentáře&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Vlákna komentářů NIP-22 kind-1111&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Sledování&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Veřejné seznamy sledování NIP-02 kind-3&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Kalendář&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Časově vázané události a RSVP podle NIP-52&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Transport událostí&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Běžná Nostr relé, objevování/koordinace a doplňování přes relé&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Záložní načítání médií&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;HTTP/Blossom; cesta mezi uživateli používá WebRTC signalizované relé&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Šifrování soukromých zpráv&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Zapečetění NIP-44/59 kolem rumoru specifického pro Hyfae, ne úplné NIP-17&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;Hyfae také používá vlastní návrhy protokolů pro důvěru, doplňování, signalizaci WebRTC,&#xA;koordinaci více zařízení, kruhy a kurátorovanou moderaci.&#xA;&lt;a href=&#34;https://github.com/nod3zer0/hyfae_v2/blob/main/docs/nips/README.md&#34;  target=&#34;_blank&#34; rel=&#34;noreferrer&#34;&gt;Rejstřík vlastních protokolů&lt;/a&gt;&#xA;odděluje aktivní druhy od vyřazených přiřazení.&lt;/p&gt;</description>
       
     </item>
     
     <item>
       <title>Omezení</title>
-      <link>http://localhost:1316/cs/docs/limitations/</link>
+      <link>http://localhost:1317/cs/docs/limitations/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:1316/cs/docs/limitations/</guid>
+      <guid>http://localhost:1317/cs/docs/limitations/</guid>
       <description>&lt;p&gt;Hyfae je výzkumný prototyp. Tyto hranice by měly být viditelné dříve, než je tester nebo&#xA;posuzovatel musí objevit náhodou.&lt;/p&gt;&#xA;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Rozsah produktu&#xA;    &lt;div id=&#34;rozsah-produktu&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#rozsah-produktu&#34; aria-label=&#34;Kotva&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h2&gt;&#xA;&lt;p&gt;Kolaborativní wiki/systém postupného ověřování faktů, plochy trhu/bazaru, protokol Friendship&#xA;a nativní transport Yggdrasil/libp2p/Bitswap jsou vyřazené. Místní obsahové adresování a přenos&#xA;médií WebRTC tyto návrhy neobnovují.&lt;/p&gt;&#xA;&lt;p&gt;Hyfae neurčuje objektivní pravdu, globální reputaci, produkčně připravenou moderaci ani prokázanou&#xA;odolnost proti dezinformacím. Není hotovou náhradou zavedených Nostr klientů.&lt;/p&gt;</description>
       
     </item>
